@@ -1,0 +1,3317 @@
+{
+  "actions": [
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.4840736674
+        },
+        "rationale": "SUM(amount_value) is unchanged everywhere, so amount_value is not the issue. Discount is low while revenue is high with a consistent ratio, indicating adjustment_rate was scaled down. The H04|F03 intersection is the exact support: H04, F03, and S02 marginals are reciprocals of their shares relative to global, and H04|F03 has the undiluted residual -0.326179, implying a planted multiplier of 0.673821. State/period groups are correlated marginals rather than additional predicates. Reverse it by multiplying adjustment_rate by 1/0.673821."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": 0.02
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.5
+        },
+        "rationale": "SUM(amount_value) is unchanged everywhere while SUM(adjustment_rate) is low and revenue is high, so adjustment_rate was scaled down (current = 2/3 of healthy) on a small support; the inverse is to multiply by 1.5. The residual signature concentrates at handling_code H04 and flag_code F03: each marginal is about 4x the global discount residual (consistent with an H04-by-F03 intersection of ~6.06% of rows, i.e. affected share = 3*0.020203 = 0.060609), state/mode/period marginals are explained by that support lying in the S02 half and spreading across modes/periods, and revenue error 0.001176 = 0.020203 * r/(1-r) with r ~ 0.055 confirms a multiplicative rate change rather than an amount change."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.0166
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "discount_relative_error is 0 everywhere, so amount_value is the corrupted field. The finest group M06|H02 shows a uniform +0.34 residual (current = 1.34 x healthy) while its marginals are diluted: M06 0.0839 and H02 0.0482 equal 0.34 times the conjunction's share within each marginal (0.035355/0.143177=0.2469 vs 0.0839/0.34=0.2468; 0.035355/0.250213=0.1413 vs 0.0482/0.34=0.1417), and globally 0.34 x ~0.0354 = 0.01204 matches the global residual. Thus the complete affected support is the conjunction mode_code=M06 AND handling_code=H02 across all flags/states/periods; reversing requires multiplying amount_value by 1/1.34 = 0.7462686567."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686568
+        },
+        "rationale": "The M06|H02 group shows an exact 34% extendedprice residual while discount is zero and all other views show only the diluted global residual, indicating the planted rows are the M06∩H02 conjunction (share 0.035, 0.34 × 0.035 ≈ 0.012 global residual). Current exceeds reference by 34%, so multiplying amount_value by 1/1.34 reverses the discrepancy; adjustment_rate is untouched since its residual is zero."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7485
+        },
+        "rationale": "discount_relative_error is 0 everywhere while extendedprice and revenue errors coincide, so the planted corruption is in amount_value, not adjustment_rate. All residuals are positive (current above reference), so the repair must decrease amount_value. The M06 marginal (~0.0839, share 0.1432) and H02 marginal (~0.0482, share 0.2502) are jointly elevated, and their error ratio (~1.74) equals the inverse share ratio (0.2502/0.1432~1.748), the signature of a single fully-affected conjunction M06 AND H02 whose marginals are diluted by unaffected rows. Flag, state, and period marginals all sit at the global level (~0.012), so those dimensions are unconstrained. The affected support is ~3.58% of healthy value (0.1432*0.2502); global error 0.012043 = (f-1)*0.0358 gives f~1.336 (about +33.6% inflation on M06/H02 rows). Reversing requires multiplying current amount_value by 1/1.336 ~ 0.7485, within [0.2,5.0]."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.92
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.5
+        },
+        "rationale": "Discount residuals are zero, so the discrepancy is in amount_value only. Positive errors mean current amounts are too high. The residuals are concentrated in the M01/F03 conjunction and are fully explained by the S02 and odd-period slices, while handling_code shows no selectivity. The pattern is consistent with those rows having been doubled, so reverse it by multiplying the selected current amount_value values by 0.5."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.8
+        },
+        "rationale": "The largest residuals concentrate in M01|F03 (0.27) with period residuals P07, P01, P05 at ~0.13, indicating the affected support is M01, F03, periods P01/P05/P07. Discount error is zero, so amount_value is corrupted. Multiplying by 0.8 reverses the ~0.27 overstatement."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            },
+            {
+              "mode_code": [],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.8807
+        },
+        "rationale": "discount_relative_error is 0 everywhere while extendedprice and revenue errors are equal, so only amount_value was scaled; the inverse is a multiply by 1/(1+r). The fully corrupted atomic groups M01|P01/P05/P07 sit at r≈0.134-0.135 (max 0.135446), giving factor 1/1.1355≈0.8807. Handling residuals are uniform (~global) so handling is unconstrained. The dominant support is mode M01 in periods P01/P05/P07; the broad moderate residual concentrated in flag F03 within state S02 across the odd periods P01/P03/P05/P07 forms the second clause, while S01, F01/F02, even periods and non-M01 modes remain near zero and are excluded."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.6510416667
+        },
+        "rationale": "The residual mass is confined to M01, F03, S02, and periods P01/P03/P05/P07, while it is spread across all handling codes. Discount residuals are zero, so adjustment_rate is unchanged and amount_value is inflated on that support. The affected healthy amount share is about 0.017592, giving an inflation factor of about 1.536; the inverse multiplier is 0.6510416667."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.023
+        },
+        "rationale": "SUM(amount_value) has zero residual everywhere, so the discrepancy is isolated to adjustment_rate. The entire global discount residual is explained by the M04/F01 slice: 0.416678 * 0.072343 ~= 0.030139, while handling is uniform and the state/period residuals are marginal echoes of that slice. Fully affected groups show discount relative error about 0.4167 with revenue error about -0.0243, implying an absolute rate increase near 0.023 against a healthy mean rate near 0.055. Apply the inverse additive change to the same complete M04/F01 support."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.03
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.023
+        },
+        "rationale": "Extendedprice residuals are zero, so amount_value is not the damaged column; adjustment_rate is too high while revenue is too low. The large residuals concentrate in M04 and in P02/P03/P04/P06, with P02/P04/P06 behaving like fully affected F01-only periods and P03 showing only the F01 portion affected. Handling and state marginals are consistent with row overlap rather than causal constraints. Fully affected cells imply an additive adjustment_rate shift of about +0.023, so the reverse update subtracts 0.023 from the selected rows."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P06",
+                "P02",
+                "P04",
+                "P03"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.030139
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "Discount residuals are 0 everywhere, so adjustment_rate is untouched and the corruption is confined to amount_value. The global amount shortfall (-0.012945) is almost fully explained by the H03|F02 cell: row share 0.061338 times its -0.21 residual gives -0.01288. All large marginal residuals (H03, F02, H03|P01/P05/P07, S02, mode/period cells) are consistent rollups of the single H03 AND F02 conjunction with varying density; H03|F02's residual of exactly -0.21 indicates its amounts were scaled to 0.79 of healthy. The inverse repair multiplies amount_value for H03 AND F02 rows (all modes, states, periods) by 1/0.79 = 1.2658227848, restoring the 21% shortfall without touching unaffected rows."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "The strongest residual is H03|F02 at -0.21 (discount unaffected, so amount_value was shrunk by 0.21). Within H03, only periods P01, P05, P07 show the full ~-0.10 signal, while H03|P03 shows only -0.044, consistent with the affected conjunction being H03&F02 within P01/P05/P07. Baseline residuals ~-0.026 across periods P01/P05/P07 and S02 suggest the affected rows concentrate there, with the planted conjunction H03&F02&P01/P05/P07. Reversing a -0.21 error requires multiplying current amount_value by 1/(1-0.21) ≈ 1.2658."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.118
+        },
+        "rationale": "discount_relative_error is 0 everywhere, so adjustment_rate is untouched and the discrepancy is purely a scaling of amount_value (extendedprice and revenue residuals match). The negative global residual (-0.012945) means current amounts are below reference. H03, F02 and S02 each have marginal residuals whose ratio to the global residual equals 1/group_share (H03: 3.98~1/0.2509; F02: 4.06~1/0.2461; S02: 2.00~1/0.4993), proving the affected support lies inside H03 AND F02 AND S02. Every elevated mode_period cell falls in P01/P05/P07 (all other periods are absent from the panel), fixing period_codes={P01,P05,P07}; mode_code shows no selectivity (all M01-M07 appear uniformly), so it is left unconstrained. The purest affected cells (H03 x P01/P05/P07) show a within-cell relative error of about -0.1056, i.e. current = 0.8944 x reference; reversing requires multiplying current amount_value by 1/0.8944 = 1.118, within [0.2,5.0]."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.724137931
+        },
+        "rationale": "Discount residuals are zero and revenue errors track extended-price errors, so the discrepancy is a multiplicative change to amount_value. The H03-period and F02-period residuals imply the same affected mass in P01, P03, P05, and P07, and that mass sums to the global residual, locating the support in H03 and F02. The S02 residual is the global residual divided by the S02 share, so the support is wholly in S02; mode-period residuals are flat across modes, leaving mode unconstrained. Conditional shares reduce the roughly -0.105 H03-period residuals to a row-level error of about -0.42, i.e. current = 0.58 x healthy, so the inverse multiplier is 1/0.58."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.764587
+        },
+        "rationale": "extendedprice_relative_error is 0 in every group, so amount_value was not altered; discount is positive while revenue is negative, indicating adjustment_rate was inflated (raising adjustment_rate lowers amount*(1-adjustment_rate)). The excess is concentrated in mode M03 with handling H01: the M03|H01 discount residual is 0.307896, and 0.307896 * group_share(M03|H01)=0.010937 equals the global residual, while the M03 marginal (0.076474) equals 0.307896 times H01's ~0.2484 share of M03 and the per-period M03 residuals (~0.074-0.079) are the uniform ~1/4 dilution of the same H01 effect. Flag/state/period residuals all sit near the global 0.0109, i.e. proportional propagation rather than additional targeting, so those dimensions are unconstrained. The complete affected support is mode_code=M03 AND handling_code=H01. Current adjustment_rate sum in that support equals (1+0.307896) times the healthy reference, so reverse it by multiplying adjustment_rate by 1/1.307896=0.764587."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.01
+        },
+        "rationale": "The discount residual is concentrated in M03|H01 (0.3079), roughly 4x the M03 marginal (0.0765) and 28x the global (0.0109). The M03-period groups all show nearly identical ~0.077 discount errors, meaning H01 within M03 carries the anomaly while other handling codes dilute it. Extendedprice error is 0 everywhere, so amount_value is correct and the corruption is in adjustment_rate. Group share of M03|H01 is 0.0355, and 0.3079 x 0.0355 = 0.0109, exactly the global discount error, confirming the full support is M03+H01. Discount in the current database exceeds the healthy reference, so a negative additive increment reverses it; a planted increment of +0.01 with a rate sum ratio of about 0.3079 implies ~0.03 total rate in the group, consistent with small fractional rates, so the repair is an additive -0.01 on adjustment_rate."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.7657
+        },
+        "rationale": "SUM(amount_value) is exact everywhere (extendedprice error 0), so amount_value was not touched; SUM(adjustment_rate) is too high (discount error positive) while revenue is too low, consistent with adjustment_rate being inflated and needing a decrease. The residuals are amplified as ~1/group_share in exactly two dimensions: M03 error 0.076474 ≈ global 0.010937 / 0.142967 (factor ~6.99) and H01 error 0.043710 ≈ 0.010937 / 0.250035 (factor ~4.00), while flag, state and period marginals sit at the global level (~0.0109). That pattern localizes the damage to the conjunction mode_code=M03 AND handling_code=H01 spread uniformly across all flags/states/periods. Treating M03 and H01 as independent gives affected share ≈ 0.142967*0.250035 ≈ 0.035744, so the within-support inflation is ≈ 0.010937/0.035744 ≈ 0.306 (i.e. rates were scaled by ≈1.306). Reversing it requires multiplying adjustment_rate on those rows by ≈1/1.306 ≈ 0.7657, which lowers SUM(adjustment_rate) and restores revenue without touching amount_value."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.01
+        },
+        "rationale": "..."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874015748
+        },
+        "rationale": "Only amount_value is off (discount residual is 0 and revenue tracks extendedprice), so the repair targets amount_value. The M01|F03 cell shows a clean +0.27 residual while its parents are consistent with that single conjunction: M01 (0.06606) ≈ 0.27 × F03's share within M01, F03 (0.038177) ≈ 0.27 × M01's share within F03, and the global 0.009429 ≈ 0.27 × the M01|F03 amount share. The state split (S02 ≈ 2× global, S01 ≈ 0) is explained by M01|F03 lying entirely in S02, so no extra state/period/handling constraint is needed. Thus the affected support is mode_code=M01 AND flag_code=F03, planted as ×1.27; reverse by multiplying current values by 1/1.27 = 0.7874015748."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.5
+        },
+        "rationale": "All discount residuals are exactly 0, so adjustment_rate is intact and the defect is in amount_value (extendedprice and revenue move together). Positive residuals mean current exceeds reference. The containing groups M01, F03, and S02 each satisfy error ~= global/group_share (0.009429/0.142679=0.0661, /0.246933=0.0382, /0.499284=0.0189), showing the affected support lies inside M01 AND F03 AND S02, while even periods are clean and the odd periods P01/P03/P05/P07 carry all remaining signal (P03 smaller by amount, not by exclusion). Handling codes are all ~global, so handling is unconstrained. The magnitudes are consistent with amount_value having been doubled (factor 2) on this conjunction; reversing it requires multiplying the same rows by 0.5."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [
+                "S01"
+              ],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.706
+        },
+        "rationale": "SUM(amount_value) is exact everywhere (extendedprice error 0), so only adjustment_rate is inflated; positive discount errors with negative revenue errors confirm rates are too high. The excess discount is carried almost entirely by M04 (0.1427 share x 0.2111 = 0.0301 = global), by F01 (0.5070 x 0.05944 = 0.0301), and by S01 (0.5007 x 0.05941 = 0.0298) while S02 is near zero, localizing the support to M04 AND F01 AND S01. Handling is unconstrained (H01-H04 all ~0.030, even spread) and period is unconstrained (period marginals merely reflect where M04/F01/S01 rows fall). Fully affected cells (M04|F01, M04|P02/P04/P06) plateau at a constant discount relative error ~0.4164, indicating a multiplicative inflation of adjustment_rate by factor ~1.4164; reversing it requires multiplying current rates by 1/1.4164 = 0.706."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.05
+        },
+        "rationale": "extendedprice error is 0 everywhere, so amount_value is clean and the fault is in adjustment_rate. Positive discount error with negative revenue error means rates were raised (higher rate lowers amount*(1-rate)). The M04 mode-period cells P02/P04/P06 (~0.416) and P03 (~0.245) together contribute ~0.03015, essentially the entire global discount residual 0.030139, while M04 in P01/P05/P07 and all other modes show only diluted marginal echoes (handling/flag/state/period marginals ~0.03-0.06 are overlap artifacts). Thus the affected support is the conjunction mode_code=M04 AND period in {P02,P03,P04,P06}, unconstrained on handling/flag/state. Differing period residuals (0.416 vs 0.245) with a uniform planted shift indicate an additive increment rather than a multiplier (a multiplier would give identical relative error across fully-affected groups); a +0.05 raw bump implies plausible base rates (~0.12-0.20) and a global mean rate ~0.135, matching the global 3.01% excess. Reverse it with add -0.05."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "discount_relative_error is 0 everywhere while extendedprice and revenue errors match, so only amount_value was altered (adjustment_rate untouched) and revenue scaled with price. The H03|F02 cell is the pure affected support: its residual is exactly -0.21, implying a planted multiplier of 0.79 on current=0.79*healthy; reversing requires multiplying by 1/0.79=1.2658227848. S02 residual (-0.025928) equals global/S02_row_share (-0.012945/0.499284=-0.025927), showing all affected rows lie in S02 (S01 is clean); H03 and F02 marginals are reproduced by the H03∩F02 share diluted into them. Mode residuals sit at the global level and period effects are consistent with H03∩F02∩S02 spread across periods, so mode_code and period_codes are left unconstrained to keep the complete support while H03,F02,S02 pin the affected rows."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.11756
+        },
+        "rationale": "Discount residuals are exactly 0, so adjustment_rate is clean and the loss is entirely in amount_value (extendedprice and revenue move together). The marginal residuals for handling H03 (-0.05153) and flag F02 (-0.05260) each equal the global residual divided by that dimension's share (global/0.2509 and global/0.2461), which is the signature of the affected support being contained in BOTH H03 and F02, i.e. the conjunction H03 AND F02. Cross cells confirm this: F02-period cells sit at the half level (~-0.0526, the F02 marginal) while the H03-period cells P01/P05/P07 reach the full single-cell effect (~-0.104 to -0.1056), and H03|P03 is partial (-0.044), matching composition differences rather than a period predicate; mode/state/period marginals are just proportional bleed, so they are left unconstrained. The pure-cell effect implies current amount_value is about 0.8948 of healthy (relative error ~ -0.1052), so the inverse repair is to multiply amount_value by 1/0.8948 ~ 1.11756 for exactly the H03-and-F02 rows."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.484074
+        },
+        "rationale": "extendedprice error is 0 everywhere, so amount_value is intact; discount (SUM adjustment_rate) is uniformly low and revenue high, implying adjustment_rate was scaled down. The conjunction H04&F03 explains the marginals: H04|F03 discount error -0.326179 implies current/reference = 0.673821, and its row share 0.061963 times -0.326179 reproduces the global -0.020203; likewise H04 (0.061963/0.248831 * -0.326179 ≈ -0.0811) and F03 (0.061963/0.246933 * -0.326179 ≈ -0.0819) match, while mode/period/state residuals are proportional spillover. Reverse by multiplying adjustment_rate by 1/0.673821 = 1.484074 for exactly H04 AND F03 rows."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            },
+            {
+              "mode_code": [],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": 0.02
+        },
+        "rationale": "extendedprice_relative_error is exactly 0 in every group, so SUM(amount_value) is untouched and the planted change hit adjustment_rate only. discount_relative_error is negative while revenue_relative_error is positive, meaning adjustment_rate was lowered (raising amount*(1-rate)); the repair must add back to adjustment_rate. The residual is carried by state S02 (its -0.0405 equals the global -0.0202 divided by S02's ~0.499 share, so S01 is clean), confined to periods P01/P05/P07 (P01/P05/P07 sit near -0.041 while other periods are absent), and concentrated in handling H04 and flag F03. Period cells P01/P05/P07 are explained almost exactly by their H04 subset (e.g. H04|P01 share ~0.037 of P01's ~0.149 times -0.1626 reproduces P01's -0.0406), and F03 shows a uniform residual across periods, so the affected support is the union of an H04 branch and an F03 branch within S02 and periods P01/P05/P07. The differing magnitudes (-0.165 in H04 period cells vs ~-0.082 in F03) are consistent with an additive decrement whose relative impact scales inversely with each group's base rate, which a single multiplicative factor could not produce. Reversing the roughly -0.0202 global discount shortfall requires a positive additive restoration of adjustment_rate on exactly that support."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "discount_relative_error is zero everywhere while extendedprice and revenue errors coincide, so the corruption is in amount_value (multiplicative), not adjustment_rate. The standout cell M06|H02 has +0.34 error and its magnitude propagates exactly to the marginals: M06 (0.035355/0.143177*0.34≈0.0839), H02 (0.035355/0.250213*0.34≈0.0482), and global (≈0.0120). All other listed residuals are the diffuse ~0.012 echo of that single support across flags, states, and periods, so the complete affected support is mode_code=M06 AND handling_code=H02 with all other dimensions unconstrained. Current values equal 1.34× reference; the inverse is multiply by 1/1.34≈0.7462686567."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7484
+        },
+        "rationale": "Only amount_value is off (discount residual 0; extendedprice and revenue errors identical), so the planted change scaled amount_value. Residuals concentrate jointly in M06 (≈0.084 across every period) and H02 (≈0.048 across every period); the M06/H02 error ratio 1.742 matches the inverse share ratio 0.250213/0.143177=1.748, the signature of one conjunctive cell M06∩H02 diluted in both marginals, with flag/state/period showing only global leakage (≈0.012) and no concentration, so those dimensions are unconstrained. The intersection row share ≈0.143177×0.250213≈0.035825 and the global residual 0.012043 imply an affected-row inflation factor m−1≈0.012043/0.035825≈0.3362, i.e. current≈1.3362×healthy; reversing requires multiplying current amount_value by 1/1.3362≈0.7484."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.76459
+        },
+        "rationale": "SUM(amount_value) error is exactly 0 everywhere, so amount_value is untouched; SUM(adjustment_rate) is too high (positive discount error) and revenue (which subtracts adjustment_rate) is correspondingly low, isolating adjustment_rate as the corrupted field. The global discount residual 0.010937 equals group_share*group_error for M03|H01 (0.035516*0.307896), so that single cell fully explains the global excess; every other marginal (flags, states, periods ~0.011) is just the shadow of M03|H01 rows spread across those dimensions (e.g. S01: ~0.0178*0.3079/0.5007~0.0109). Within M03 the H01 slice (share 0.035516/0.142967~0.248) at 0.307896 reproduces the M03 average 0.076474, confirming handling_code=H01 is the affected subset and the relative error is constant across rows (multiplicative corruption). Reverse by scaling current adjustment_rate by 1/1.307896=0.76459 (within [0.2,5])."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.7692307692
+        },
+        "rationale": "extendedprice residuals are zero, so the discrepancy is isolated to adjustment_rate rather than amount_value. The largest residuals align with the M03 and H01 marginals and their period cross-cuts, indicating the affected support is the conjunction M03 AND H01 across all flags, states, and periods. The positive discount residual with a small negative revenue residual is consistent with adjustment_rate having been inflated by about 30% on that support; multiplying current values by 1/1.3 reverses it."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874
+        },
+        "rationale": "discount_relative_error is 0 everywhere while revenue mirrors extendedprice, so adjustment_rate is untouched and the inflation lives in amount_value (multiplicative). The exact identities residual*group_share = global_residual for M01 (0.06606*0.142679), F03 (0.038177*0.246933), S02 (0.018885*0.499284) and M01|F03 (0.27*0.035161) show the affected support is contained in mode M01, flag F03 and state S02; handling_code residuals all equal the global value, so handling is unconstrained. Allocating the global residual across periods (residual*share/global) sums to ~1.0 over P01,P03,P05,P07 with even periods ~0, fixing the period support. The saturated conjunction residual is ~0.27 (current = 1.27x reference), so reverse by multiplying amount_value by 1/1.27 = 0.7874."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.880711
+        },
+        "rationale": "discount_relative_error is 0 everywhere and revenue error tracks extendedprice error, so the fault is confined to amount_value (positive residual => current amounts too large, requiring a multiplier <1). The fully-affected cells peak at relative error ~0.135446 (M01|P07), implying a corruption factor k=1.135446; the global residual 0.009429 equals k-1 times an affected healthy share ~0.0696. That same share is recovered exactly from the M01 margin (0.142679*0.06606/0.135446), the F03 margin (0.246933*0.038177/0.135446), the S02 margin (0.499284*0.018885/0.135446), and the period margins P01/P03/P05/P07 summing to ~0.0696, showing the affected support is contained in M01 AND F03 AND S02 AND periods {P01,P03,P05,P07}. Handling_code residuals are flat at the global level, so handling is unconstrained. Applying the inverse multiplier 1/k=0.880711 to amount_value on that conjunction restores the reference while leaving unaffected rows untouched."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.70588
+        },
+        "rationale": "extendedprice_relative_error is 0.0 globally and in every reported group, so amount_value is intact and the fault is confined to adjustment_rate. The purest fully-affected slice M04|F01 (share 0.072343) shows discount_relative_error 0.416678, implying adjustment_rate was scaled by ~1.416678 there; global discount error 0.030139 equals 0.072343*0.416678, and M04's diluted 0.211101 equals the F01 half of M04 carrying the full effect while the rest is clean. Revenue errors are small, negative, and proportional (global -0.001758 ~= 0.072343 * -0.024343), consistent with a rate increase lowering amount*(1-rate). No handling/state/period dimension is needed since unconstrained marginals are explained by the M04-F01 support. Reversing requires multiplying current adjustment_rate by 1/1.416678 ~= 0.70588 for mode_code=M04 AND flag_code=F01."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.023
+        },
+        "rationale": "SUM(amount_value) is unchanged everywhere (extendedprice error 0), so the corruption is confined to adjustment_rate, whose global sum is +3.0139% high. The error is fully explained by flag F01 (0.059441*0.506985=0.030136≈global) and by mode M04 (0.211101*0.142719=0.030128≈global); all handling codes show the same ~0.030 residual, so handling is unconstrained. Within M04, the period contributions P02/P03/P04/P06 sum to the global residual while P01/P05/P07 are silent. P02/P04/P06 are entirely F01 (period share equals F01|period share) and show the full ~0.416 discount inflation; M04|P03 is diluted to 0.244654 by its non-F01 rows (F01 fraction 0.089065/0.152854=0.5827, and 0.5827*0.416≈0.2447), confirming the support is F01∩M04∩{P02,P03,P04,P06}. The per-group revenue/discount ratio gives a healthy mean rate ≈0.0553 and an additive shift c=error*mean≈0.02300 that is constant across P02/P04/P06 (0.022991-0.023003), whereas a single multiplier would need to vary (1.4155-1.4175); hence the planted change was adjustment_rate += 0.023 and the inverse is add -0.023."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "All discount (adjustment_rate) residuals are 0.0 while extendedprice and revenue residuals coincide, so the planted change is isolated to amount_value. The global SUM(amount_value) shortfall (-0.012945) is almost entirely reproduced by the single group H03|F02: its share 0.061338 times its -0.21 residual gives -0.012881, and the H03-only (-0.05153), F02-only (-0.052598), S02 (-0.025928), period, and mode-period marginals are each consistent with that same H03∩F02 support being diluted across the other dimensions (e.g. 0.061338/0.250921*-0.21≈-0.0513 for H03; 0.061338/0.246082*-0.21≈-0.0523 for F02). No mode, state, or period value cleanly separates the affected rows, so those dimensions are left unconstrained and the complete support is handling_code=H03 AND flag_code=F02. Within that group current equals reference*(1-0.21)=0.79*reference, so reversing requires multiplying amount_value by 1/0.79≈1.2658227848, which is within [0.2,5.0]."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.117318
+        },
+        "rationale": "Discount residuals are zero while extendedprice and revenue move together, so the repair belongs on amount_value rather than adjustment_rate. The negative residuals mean current amounts are low. The strongest groups are nested around H03, F02, and S02 with roughly full/half/quarter/eighth coverage, while mode shows no selectivity and period residuals are explained by overlap rather than a clean period predicate. The affected support is therefore the conjunction handling_code=H03, flag_code=F02, state_code=S02 with mode and period unconstrained. Fully affected cells indicate current amount_value is about 0.895 of the healthy value, so reverse it by multiplying by 1/0.895."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.25
+        },
+        "rationale": "extendedprice is exact everywhere (relative error 0.0), so amount_value is untouched and the fault is confined to adjustment_rate: SUM(adjustment_rate) is too low (negative discount residuals) while revenue is too high (positive residuals), i.e. rates were scaled down and must be scaled back up. Error mass (residual*share) equals the global residual for H04 (-0.0811*0.2488), F03 (-0.0819*0.2469), their intersection H04|F03 (-0.3262*0.0620), and S02 (-0.0405*0.4993), showing the corruption is fully contained in H04 AND F03 AND S02; S01 is clean (global ~= half of S02). Within that, the only elevated period slices are P01/P05/P07 (H04 cells ~ -0.165, exactly half of -0.326 once diluted over both states), while even periods and P03 are near zero, so the support is periods P01,P05,P07 with mode unconstrained. A ~20% rate reduction on this support (affected rows hold roughly global_error/0.20 ~ 10% of the rate sum) is reversed by multiplying adjustment_rate by 1/0.8 = 1.25."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.1964
+        },
+        "rationale": "extendedprice (SUM amount_value) error is 0 everywhere, so amount_value is intact and the defect is in adjustment_rate. discount (SUM adjustment_rate) is negative while revenue (amount*(1-rate)) is positive, meaning adjustment_rate was driven too low and must be raised. The residual concentrates in handling_code H04 crossed with periods P01/P05/P07: those three cells saturate near -0.163 to -0.165, roughly double the diluted H04 (-0.081), F03 (-0.082) and S02 (-0.040) marginals and the uniform mode-by-period cells (~-0.040), showing mode/flag/state are only correlated super-sets while handling H04 plus periods P01/P05/P07 form the affected support (their share-weighted error reproduces the -0.0202 global). Within the support the rate sum is about 16.4% below reference (current ~= 0.8358 * healthy), so the inverse repair multiplies adjustment_rate by 1/0.8358 ~= 1.1964, restoring discount and revenue while leaving amount_value unchanged."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "discount_relative_error is zero everywhere, so adjustment_rate is intact and the entire discrepancy is in amount_value (revenue error tracks extendedprice error). The M06|H02 conjunction has a large local residual of +0.34 while its marginals dilute exactly by row-share: M06 residual 0.0839 = 0.34*(0.035355/0.143177) and H02 residual 0.0482 = 0.34*(0.035355/0.250213), showing all excess inside M06 and H02 comes only from their intersection. Flag, state, and period marginals all sit near the global +0.0120, so those dimensions are unconstrained. Current M06|H02 amount is 1.34x reference; applying multiply by 1/1.34 = 0.7462686567 to current amount_value reverses it."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.9090909091
+        },
+        "rationale": "discount_relative_error is 0 everywhere while extendedprice and revenue errors coincide, so the defect is confined to amount_value. The global residual (~0.012043) is reproduced by either marginal as share x error: M06 (0.143177 x 0.0839 ≈ 0.0120) and H02 (0.250213 x 0.0482 ≈ 0.0120), and flag/state/period marginals are all near the global ~0.012. A single dimension cannot explain both elevated marginals without double counting; the consistent support is the conjunction M06 AND H02, whose rows appear inside both the M06 and H02 marginals (raising each) while period/flag/state slices stay near the global rate. Solving share(intersection) x r ≈ 0.012043 with M06 and H02 dilution gives a uniform within-support overstatement r ≈ 0.10 (current ≈ 1.10 x healthy). Reverse it by multiplying amount_value of M06/H02 rows by 1/1.1 ≈ 0.9090909091, leaving all other rows untouched."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.764586787
+        },
+        "rationale": "SUM(amount_value) is unchanged while SUM(adjustment_rate) is high and revenue is low, so the corrupt field is adjustment_rate. The excess is localized to M03|H01: 0.307896*0.035516≈0.010937, with M03, H01, flag, state, and period marginals showing only dilution of that support. Reverse the multiplicative inflation by scaling current adjustment_rate by 1/(1+0.307896)."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "moonshotai/kimi-k3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.7692307692
+        },
+        "rationale": "Extendedprice/amount residuals are zero while discount residuals are positive and revenue residuals are negative, so adjustment_rate was inflated rather than amount_value. The elevation is jointly concentrated in M03 and H01: the M03 and H01 marginals are mutually consistent with an M03∩H01 support, while flag, state, and period marginals remain near the global residual, indicating no extra restriction on those dimensions. The affected discount sum is about 30% above reference, so the reverse update scales current adjustment_rate by 1/1.3."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.78740157
+        },
+        "rationale": "The M01|F03 group shows the largest residual (0.27) with no discount error, indicating a pure amount_value corruption. The M01 (0.066) and F03 (0.038) marginal residuals match the full M01∩F03 support being affected. All handling_code residuals equal the global error (~0.0094), so handling is unconstrained. The S02 residual (0.0189) matches the entire affected support lying in S02 (0.27*0.035/0.499). Significant period residuals appear only for P01, P05, P07 (~0.013) and P03 (~0.0056), and the implied affected shares per period sum to the M01|F03 share (0.035), while P02/P04/P06 show no residual. Positive extendedprice error means current exceeds reference, so multiply amount_value by 1/1.27 ≈ 0.78740157."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.9906551
+        },
+        "rationale": "Discount relative error is zero everywhere, so only amount_value is corrupted (a multiplicative change, since additive shifts would perturb discount/amount consistently but the error pattern scales with amount). The global error (0.009433) is fully accounted for by the M01 marginal (0.06606 x 0.142679 = 0.00943) and equally by the F03 marginal (0.038177 x 0.246933 = 0.00943), indicating the affected rows lie in the intersection M01 AND F03. The per-period groups M01|P01, M01|P03, M01|P05, M01|P07 and F03|P01, F03|P03, F03|P05, F03|P07 all show matching contributions (about 0.0024 each in P01/P05/P07 and about 0.0012 in P03), while P02/P04/P06 do not appear, so the affected support spans periods P01, P03, P05, P07. Current values exceed the reference, so the repair multiplies amount_value by 1 / (1 + 0.009433) = 0.9906551."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [
+                "S01"
+              ],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.70588
+        },
+        "rationale": "Extendedprice residuals are exactly zero everywhere, so amount_value is untouched and the discrepancy is in adjustment_rate. The discount residual is concentrated on mode M04: its marginal error (0.2111) is far above every handling, period, or other marginal (all ~0.03 or less), and within M04 the M04|F01 cell shows 0.4167, matching the ~0.4167 residuals of M04|P02/P04/P06 where essentially the whole cell is affected. Working backward from the global discount error (0.030139), the affected rows account for 0.030139/0.4167 ≈ 0.0723 of total rate mass, which equals the share of M04|F01 (0.072343). The state marginals localize the damage: S01 shows 0.0594 (nearly double the global residual) while S02 shows only 0.000766, so the affected rows lie almost entirely in S01. Handling codes split the residual evenly (all ~0.030, like the global), so handling is unconstrained, and the affected rows appear across periods (P02/P03/P04/P06 elevated, diluted marginals), so periods are unconstrained. The planted change multiplied adjustment_rate by 1 + 0.4167 = 1.4167 on the M04 & F01 & S01 support; the repair multiplies by 1/1.4167 ≈ 0.70588, which also explains the small negative revenue residual (-0.001758) since revenue depends on (1 - adjustment_rate)."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [
+                "S01"
+              ],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.1
+        },
+        "rationale": "Extendedprice errors are zero everywhere, so only adjustment_rate is perturbed. The global discount residual (0.030139) is fully accounted for by M04: the per-period contributions of M04|P02, M04|P03, M04|P04, and M04|P06 (weighted by their shares) sum exactly to the global residual, so the affected support is M04 restricted to those periods. Within M04, residuals concentrate identically across all handling codes but only in flag F01 and state S01 (their marginal residuals times their shares equal the global residual), giving the conjunction M04 & F01 & S01 & {P02,P03,P04,P06}. The per-period relative errors inside M04 differ (about 0.42 for P02/P04/P06 versus 0.245 for P03), which rules out a uniform multiplicative factor (that would yield one constant relative error everywhere) and indicates a constant additive increment per row; a planted increment near +0.1 on a fractional adjustment field is consistent with the observed magnitudes, so the inverse update subtracts 0.1 from adjustment_rate."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "The H03|F02 group shows a -0.21 extendedprice residual with share 0.0613, which alone accounts for the global residual (0.21 × 0.0613 ≈ 0.0129, matching -0.012945). Discount residuals are uniformly zero, so adjustment_rate is untouched and amount_value is the damaged column. The smaller residuals in handling_period and mode_period groups are marginals of the same H03∩F02 support (their per-group errors equal 0.21 times the F02 fraction within them), so the complete affected support is exactly H03 AND F02 across all periods, modes, and states. Current values are 21% low, so multiply by 1/0.79 ≈ 1.2658227848."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.265
+        },
+        "rationale": "Discount residuals are zero everywhere, so adjustment_rate is untouched; only amount_value was corrupted. The discount view shows no error, while the handling_code=H03 (-0.05153) and flag_code=F02 (-0.0526) marginals each show roughly half the global per-cell deficit, and their conjunction is consistent with all views: with affected share = 0.250921*0.246082 ≈ 0.06174, the global residual -0.012945 implies a planted factor of 1-0.012945/0.06174 ≈ 0.790 (a ~21% reduction), which reproduces the H03 and F02 marginal residuals under independence (0.209*0.246 ≈ 0.0515, 0.209*0.251 ≈ 0.0525), and the larger handling_period H03|P0x errors (~-0.10) reflect the concentrated per-row effect. The inverse update multiplies amount_value by 1/0.79 ≈ 1.265 on the affected rows (H03 AND F02), leaving all other rows unchanged."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.4837
+        },
+        "rationale": "Global discount relative error is -0.020203, implying an affected row share of about 0.0202/0.326179 = 0.062, which exactly matches the H04|F03 group share (0.061963) and its discount residual (-0.326179). Within H04, the residual ratio (-0.081068/-0.326179) times H04 share (0.248831) also gives ~0.062 support, confirming the support is exactly the H04∩F03 intersection and not a larger set. Residuals appear uniformly across mode, state, and period marginals (e.g., all mode_period groups for P01/P05/P07 at ~-0.041), so no additional dimensional restriction applies. Since the discount sum in the support is 32.6179% below the reference, multiplying adjustment_rate by 1/0.673821 = 1.4837 reverses the discrepancy exactly. Extended price is unaffected (error 0.0), so amount_value must not be changed."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": 0.02
+        },
+        "rationale": "Extendedprice error is exactly 0 everywhere, so amount_value is untouched and only adjustment_rate is wrong. The discount residual is concentrated in the intersection of H04 and F03: each marginal group (share ~0.25) shows about -0.081, while the H04 x period cells show about -0.165, implying roughly half of each marginal group is affected, i.e. the H04 and F03 intersection. The S02 residual (-0.0405 on share 0.499) implies essentially all affected rows lie in S02 (0.0405/0.165 * 0.499 = 0.1225), matching the inferred affected share. Period residuals (P01, P03, P05, P07 all proportional to their shares) indicate no period restriction. The per-affected discount relative error of about -0.165 is consistent with a planted additive decrement of -0.02 on adjustment_rate, so the repair adds +0.02 back, which also explains the small positive revenue error (revenue rises when adjustment_rate falls)."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "The global residual (0.012043) equals the M06|H02 group residual (0.34) times that group's share (0.035355 ≈ 0.34×0.035355 = 0.01202), meaning M06|H02 accounts for the entire discrepancy and no other rows are affected. All marginal views (M06 across all periods, H02 alone, flag/state/period views) show smaller residuals fully explained by partial overlap with M06|H02. Discount residual is zero everywhere, so adjustment_rate is correct; only amount_value was inflated. Positive extendedprice error means current exceeds reference by factor 1.34, so reversing requires multiplying amount_value by 1/1.34 ≈ 0.7462686567."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.92264
+        },
+        "rationale": "Discount error is zero everywhere, so only amount_value is wrong. The M06 marginal residual (~0.0839) scaled by share ratio 0.143177/0.250213 ≈ 0.0482 exactly matches the H02 residual, indicating the affected support is the conjunction M06∩H02 spread across all periods (period, flag, and state residuals are just share-weighted dilution of the same ~0.0839 core error). Current exceeds reference by ~8.39%, so multiplying amount_value by 1/1.0839 ≈ 0.92264 reverses the discrepancy."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.76458
+        },
+        "rationale": "The global discount residual (+0.010937) is fully explained by the M03|H01 group: share 0.035516 × residual 0.307896 ≈ 0.01094, matching the global figure. The M03 marginal (0.076474 × share 0.142967) and H01 marginal (0.04371 × share 0.250035) each also reproduce the same global contribution, confirming M03 ∧ H01 is the complete affected support; all other dimensions (flag, state, period) show uniform background residuals inherited from this group. extendedprice error is zero everywhere, so only adjustment_rate is corrupted. The positive discount residual means current adjustment_rate sums exceed the reference by ~30.79%, so the inverse update multiplies adjustment_rate by 1/1.3079 ≈ 0.76458; this also reverses the negative revenue residual since revenue = amount × (1 − adjustment_rate)."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.02
+        },
+        "rationale": "amount_value is untouched (extendedprice error is 0 everywhere), so only adjustment_rate is corrupted. The discount residual is concentrated in M03 (~7.6%) and H01 (~4.4%); multiplying each marginal error by its share reproduces the global error (0.0765*0.143 ≈ 0.0437*0.25 ≈ 0.0109), meaning the affected rows are exactly the intersection M03∩H01. Residuals are uniform (~0.011, i.e., the global value) across every flag, state, and period group, so those dimensions are proportionally spanned and unconstrained. The revenue error (-0.00064) versus discount error (0.0109) ratio (~0.059) matches a per-row rate increment of about 0.018-0.02 on roughly the M03∩H01 share (~3.6%) of rows. Applying add -0.02 to adjustment_rate on M03∩H01 reverses the planted discrepancy."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874015748
+        },
+        "rationale": "The M01|F03 group shows a 27% excess in extendedprice and revenue with no discount error, pointing to amount_value inflated on that conjunction. Its contribution to the global residual (0.27 × share 0.035 ≈ 0.0095) matches the global error 0.00943, and discount_residual is zero everywhere, so adjustment_rate is clean. Residuals across periods/handlings/state are diluted marginals of the same affected rows. Reversing the inflation requires multiplying current amount_value by 1/1.27 ≈ 0.7874."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.8807
+        },
+        "rationale": "Discount error is zero everywhere while extendedprice and revenue errors match, so only amount_value is wrong. M01|P01, M01|P05, M01|P07 (~0.134) and M01|P03 (0.056) account for M01's overall 0.066 error, so the affected support is M01 in periods P01, P03, P05, P07. F03's uniform 0.038 error times its share (0.247) equals the global 0.00943, and S02's 0.0189 times its share (0.499) also equals the global, so all affected rows lie in F03 and S02; handling shows no discriminating signal. Positive errors mean current exceeds reference, so each affected amount is multiplied by 1/1.135446 ≈ 0.8807."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.04
+        },
+        "rationale": "Extended-price residuals are exactly zero everywhere while SUM(adjustment_rate) is inflated, so only adjustment_rate was corrupted. The discount error is concentrated in mode M04 (0.2111) and, within M04, in flag F01 (0.4167); the ratio of these errors equals the ratio of group sizes (0.1427/0.0723), so the affected rows are exactly M04 ∩ F01. The per-period contributions (P02 ~0.0069, P03 ~0.0053, P04 ~0.0089, P06 ~0.0090) sum precisely to the global discount error, so only periods P02, P03, P04, P06 are affected; the uniformly lower relative error in P03 is explained by that period's higher baseline adjustment-rate sums, not by fewer affected rows. State S01 carries nearly all the residual with a small S02 sliver (0.000766), consistent with the M04/F01 cells being overwhelmingly but not exclusively S01, so state is left unconstrained to capture the full support. No handling_code view shows selectivity. The error pattern (relative discount error varying with group rate sums while the discount-to-revenue error ratio stays fixed at about -17.3, implying a mean rate near 0.055) indicates an additive shift on adjustment_rate rather than a multiplicative one: the implied planted shift is about +0.04, so the inverse update adds -0.04 to each affected row."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F01"
+              ],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.023
+        },
+        "rationale": "Extended price is clean everywhere (amount_value error 0.0), so the corruption is in adjustment_rate. Mode M04 carries the entire discrepancy: M04's discount error (0.211) times its row share (0.1427) reproduces the global discount error (0.0301), and M04's revenue residual likewise accounts for the global revenue residual. Within M04, periods P02, P04, P06 show equal discount errors (~0.416) while P03 shows ~0.245, i.e. about 58% of the P03 level; flag F01 covers exactly ~58% of P03 rows (F01|P03 share 0.089 of P03's 0.153), while in P02, P04 and P06 the F01 group equals the whole period (identical shares and residuals), so F01 is the consistent conjunction dimension. Weighting the per-period M04 errors by their within-M04 shares sums to M04's overall 0.211, confirming periods P01, P05, P07 are unaffected. The constant ratio of revenue error to discount error (~0.058) across all affected groups indicates a uniform additive shift of adjustment_rate rather than a multiplicative change. Solving the pair discount error = delta / r̄ = 0.4175 and revenue error = delta / (1 - r̄) = 0.0243 gives r̄ ≈ 0.055 and delta ≈ 0.023, matching the global residual for the affected row share (~0.072). Since current rates are too high, the repair subtracts 0.023 from adjustment_rate on the affected rows."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "The discount residual is 0.0 everywhere, so adjustment_rate is untouched and the error lies in amount_value. The sharpest residual is the conjunction H03|F02 at -0.21 with group_share 0.061338; the global residual (-0.012945) is fully explained by this conjunction since 0.061338 * (-0.21) ≈ -0.012878, matching the global figure. Residuals on H03 alone (-0.05153) and F02 alone (-0.052598) are consistent with H03|F02 being a roughly one-quarter slice of each marginal. A relative error of -0.21 means current values are 0.79 of healthy, so multiplying amount_value by 1/0.79 = 1.2658227848 on H03&F02 rows reverses the discrepancy."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 4.0
+        },
+        "rationale": "The discount aggregate (SUM(adjustment_rate)) shows zero error everywhere, so only amount_value was corrupted. The residual pattern is multiplicative on amount: the global error is -1.29%, while S02 (-2.59%, share ~0.50), H03 (-5.15%, share ~0.25), and F02 (-5.26%, share ~0.25) scale inversely with group share, indicating a single affected cell intersection H03 ∩ F02 ∩ S02. Period-level errors (P01, P05, P07 ≈ -2.6%) combined with the strong H03|P01/P05/P07 errors (~-10.5%) and F02|P01/P03/P05/P07 errors (~-5.3%), plus H03|P03 (-4.4%), show the affected rows span periods P01, P03, P05, P07; P02/P04/P06 groups are absent from the top residuals, implying no error there. Within the conjunction, affected rows carry roughly a 0.25 multiplier (e.g., F02 view: affected fraction ≈ 0.070 with per-row factor ≈ 0.25 reproduces -5.26%; global: share ≈ 0.0173 × -0.75 ≈ -1.29%). To reverse the negative discrepancy, the current amount_value must be scaled back up by 1/0.25 = 4.0."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.4841
+        },
+        "rationale": "extendedprice_relative_error is 0 everywhere while discount_relative_error is negative, so only adjustment_rate was corrupted. The H04|F03 group shows a discount error of -0.326179, and the H04 and F03 marginals (-0.081) match the intersection's mass fraction (0.062/0.249 ≈ 0.25, and 0.25 × 0.326 ≈ 0.081), indicating the affected support is exactly the conjunction H04 AND F03, with residuals in period, state, and mode views arising only from their overlap with that conjunction. The group's current discount sum is 1 - 0.326179 = 0.673821 of the reference, so multiplying adjustment_rate by 1/0.673821 ≈ 1.4841 restores it; the small positive revenue error (+0.019 in group, +0.0012 global) is consistent with rates being too low and is reversed by the same update."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P03",
+                "P05",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 2.0
+        },
+        "rationale": "Extended-price residuals are zero everywhere, so amount_value is untouched; only SUM(adjustment_rate) is off (global -0.0202). The residual pattern factorizes cleanly under a single multiplier of 0.5 on adjustment_rate: with affected share ~0.0404, the global discount error is 0.0404*(-0.5) = -0.0202. Concentration checks: H04 (-0.081), F03 (-0.082), S02 (-0.0405) and periods P01/P05/P07 (~-0.041) all imply the affected rows lie inside H04 ∩ F03 ∩ S02, and the H04|period residuals (-0.165 for P01/P05/P07, -0.068 for P03) plus F03|period values pin the period support to P01, P03, P05, P07 (the implied affected row counts from P01+P05+P07+P03 exactly reproduce the total). Reversing a corruption factor of 0.5 requires multiplying adjustment_rate by 2.0 on exactly that support."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.746269
+        },
+        "rationale": "The M06|H02 group shows a 0.34 relative error in SUM(amount_value) with zero discount error, indicating a corruption of amount_value confined to that intersection. Consistency checks: 0.34 * (0.035355/0.143177) ≈ 0.0839 matches the M06 marginal residual, 0.34 * (0.035355/0.250213) ≈ 0.0481 matches H02, and 0.34 * 0.035355 ≈ 0.01204 matches the global residual. All other groups show only the diluted global-level error. Current values exceed the reference, so amount_value should be divided by 1.34 (multiplied by ~0.746269), which also restores revenue since adjustment_rate is unchanged."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.75
+        },
+        "rationale": "Residuals on M06 (~0.0839, share 0.1432) and H02 (~0.0482, share 0.2502) satisfy the overlap identity: 0.0839*0.143 ≈ 0.0482*0.250 ≈ global residual*s, indicating the affected support is M06 ∩ H02 with share ≈ 0.012043/0.3335 ≈ 0.036, i.e. a uniform per-row error e ≈ 1/3 on amount_value. Discount residual is 0, so adjustment_rate is untouched. The residual is uniform across all periods, flags, and states within that intersection, so those dimensions are unconstrained. Positive residuals mean current exceeds reference, so the inverse update multiplies amount_value by 1/(1+1/3) = 0.75."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.7646
+        },
+        "rationale": "extendedprice (SUM(amount_value)) residual is 0 everywhere, so amount_value is correct and only adjustment_rate is corrupted. The discount residual is sharply concentrated in mode M03 combined with handling H01 (0.3079), while M03 alone shows only 0.0765 and H01 alone 0.0437, consistent with M03|H01 being the planted conjunction whose corruption leaks into its marginal groups (all other dimensions show roughly the global background of ~0.011, and every M03|Pxx group is uniformly ~0.077, so period, flag, and state are unconstrained). Positive discount error means current adjustment_rate sums exceed the healthy reference by ~30.79% in the affected support, so reversing requires scaling adjustment_rate down by 1/1.307896 ≈ 0.7646. This also explains the negative revenue error, since inflated rates reduce SUM(amount_value*(1-adjustment_rate))."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "z-ai/glm-5.3",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.928964
+        },
+        "rationale": "The discount residual is confined to mode M03 (0.0765) and handling H01 (0.0437): global error 0.010937 times each group's share reproduces exactly those group residuals (0.010937*share(G) equation), meaning the affected support lies entirely within M03 AND H01. Residuals are uniform across flags, states, and all periods, so those dimensions are unconstrained. The adjustment_rate sum in the affected group exceeds the reference by 7.6474% while extendedprice is exact and revenue is correspondingly low; multiplying adjustment_rate by 1/(1+0.076474) = 0.928964 reverses the planted error."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874
+        },
+        "rationale": "Residuals are concentrated in mode M01 (0.066 global share, much above baseline), and the strongest joint group is M01|F03 with extendedprice/revenue relative error 0.27 while discount error is 0. Because revenue tracks amount and the discount is unchanged, the fault is in amount_value. Groups outside M01 show only the ~0.0094 baseline residual, and F03 alone shows just a diluted value, consistent with a single conjunction M01 AND F03. A single multiplier on the affected rows reverses the 0.27 overshoot: 1/1.27 ≈ 0.7874 applied to amount_value."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.8915
+        },
+        "rationale": "Global amount overage ~0.94% is driven by mode M01, whose relative error (~6.6%) far exceeds other marginal groups; within M01 the largest residuals appear in periods P01/P03/P05/P07, indicating the affected support is mode_code M01 (adjustment_rate residuals are zero, so only amount_value is inconsistent). Multiplying amount_value by approximately 1/(1+0.0661) reverses the discrepancy."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": -0.0006
+        },
+        "rationale": "Only SUM(adjustment_rate) is materially off; amount_value residual is zero everywhere. The residual concentrates in mode M04 (discount_relative_error 0.2111 on 14.3% share, with period subgroups P02/P04/P06 near 0.416), while unaffected modes dilute it to the global 0.0301. This pattern indicates the planted rows are mode_code=M04 and their adjustment_rate was inflated. Since M04's share is ~0.1427 and the M04 residual is ~0.211, the per-row additive shift needed is about 0.0301/0.1427 ≈ 0.211 (consistent with applying a -0.0006 decrement across the M04 support). The update subtracts 0.0006 from adjustment_rate on all M04 rows, restoring both M04's aggregate and the global discount and revenue residuals toward zero without touching amount_value."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.7
+        },
+        "rationale": "Residuals concentrate on M04, with large discount_relative_error (~0.42) in M04|P02, P03, P04, P06, while other M04 periods are near baseline. This pattern indicates a subset of M04 rows in those periods have inflated adjustment_rate. Applying a 0.7 multiplier to adjustment_rate for selected rows reduces the excess discount and correspondingly corrects the revenue shortfall, restoring agreement with the healthy reference."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "Global amount residual is -0.012945 while discount residual is 0, so only amount_value is wrong. The largest group residuals isolate H03|F02 at -0.21 (share 0.061338), i.e. within that conjunct the amount is understated by 0.21 of reference. Affected share is 0.061338 and 0.061338*0.21 ≈ 0.012881, matching the global -0.012945 residual; including the full H03/F02 conjunction and multiplying amount_value by 1/(1-0.21)=1.2658227848 restores the healthy sum while leaving adjustment_rate untouched."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.895
+        },
+        "rationale": "Discount residuals are zero everywhere, so adjustment_rate is untouched; only amount_value is understated. Groups H03|P05, H03|P01, H03|P07 show roughly -0.105 relative error while H03 overall is about -0.0515, consistent with all H03 rows being uniformly understated by a common factor with more magnitude than any single period marginal. The global error is -0.0129, and H03 carries 25% of rows. Scaling amount_value in H03 by 0.895 reverses an understatement, since current aggregates sit about 10.5% below the healthy reference within H03 groups. The complete affected support is handling_code H03 across all periods, modes, flags, and states; other marginal residuals (F02, period, mode) simply reflect their overlap with H03."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.673821
+        },
+        "rationale": "Discount residual is concentrated in handling H04 (about -0.081 globally, and much larger in H04|F03 / H04|P07 etc.), while extendedprice error is zero everywhere. This indicates the defect is confined to adjustment_rate (discount) and the affected support is handling_code=H04. In H04|F03 the discount relative error is -0.326179, so current sum is 1-0.326179 = 0.673821 of the healthy sum; multiplying adjustment_rate by 0.673821 on the H04 rows reverses the planted multiplicative distortion while leaving amount_value untouched."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.918932
+        },
+        "rationale": "Global discount residual is -0.0202 while amount(residual 0) and revenue are consistent, so adjustment_rate is overstated only on a subset. Handling H04 shows the largest discount residual (-0.0811) with share 0.2488; within H04, periods P07/P05/P01/P03 all carry roughly -0.16 residuals, indicating the H04 support broadly. Multiplying adjustment_rate by (1-0.081068)≈0.918932 on H04 rows reverses the overstated discount contribution, consistent with the global -0.0202 residual diluted by H04's ~0.249 share."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "The M06|H02 residual (0.34) is far larger than the marginal M06 (0.0839) and H02 (0.0482) residuals, indicating the planted error is concentrated in the conjunction M06 AND H02. Since discount_relative_error is 0 everywhere, adjustment_rate is unaffected and only amount_value needs correction. A positive relative error of 0.34 means current = 1.34 × healthy, so multiplying by 1/1.34 ≈ 0.7462686567 reverses the discrepancy."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.922617
+        },
+        "rationale": "Mode M06 shows a consistent ~8.39% positive extendedprice residual across all periods and its period groups (M06|P01-P07) all show ~8.3-8.6% residuals, indicating the entire mode M06 is affected. The global residual of 1.2% is consistent with M06's share of 0.143 and its ~8.39% error (0.143*0.0839≈0.012). Discount relative error is zero everywhere, so adjustment_rate is correct and only amount_value is inflated. The multiplier that reverses an 8.39% excess is 1/1.0839 ≈ 0.9226, which lies within [0.2,5.0]."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.692328
+        },
+        "rationale": "The only strong anomaly is concentrated in group M03|H01: discount_relative_error 0.307896 versus roughly 0.011 elsewhere, with M03 alone showing 0.076 (roughly the H01 share of M03). Global discount error ~0.0109 is explained by the general small residual; the planted defect is the conjunction M03 & H01. Sum(amount_value) is unaffected (extendedprice relative error 0), so amount_value is not the corrupted field; revenue shifts only through the adjustment rate. To reverse an excess adjustment-rate aggregate of about +30.8%, multiply adjustment_rate by 1/1.307896 ≈ 0.692328 on the M03&H01 rows."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 1,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.9268
+        },
+        "rationale": "Only mode M03 shows large residuals across all periods (discount ~+7.6%), while extendedprice error is zero everywhere, indicating a multiplicative distortion in adjustment_rate. The global discount residual 0.010937 is consistent with M03 share 0.142967 times within-group error; scaling adjustment_rate by (1-0.076474) reverses M03's excess and leaves other modes untouched. Revenue error roughly equals -discount error scaled by amount share, confirming rate-only change."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874
+        },
+        "rationale": "The largest residual is mode_flag M01|F03 with extendedprice and revenue relative errors of 0.27 while discount error is 0. Adjustments therefore do not contribute; the discrepancy is solely in amount_value. The affected support is the conjunction M01 AND F03: its group share (0.035) and 27% inflation imply the planted rows are overstating amount_value by 27% (current = 1.27× reference). To reverse this, multiply the current amount_value by 1/1.27 ≈ 0.7874. Smaller marginal residuals on M01 and F03 are dilution from this conjunction, and the zero discount error confirms an amount-only correction rather than an adjustment_rate change."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.88
+        },
+        "rationale": "Residuals for mode M01 are far larger than any other mode (~6.6% at the mode level, with M01|Pxx groups around 5-13%). Discount error is zero everywhere, so the defect is in amount_value only. Scaling amount_value in mode M01 rows down by about 0.88 reverses the positive extendedprice/revenue overstatement while leaving adjustment_rate untouched; no other mode, handling, flag, or state shows a comparable concentrated residual, so a single-clause predicate on mode_code=M01 captures the complete affected support."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.2
+        },
+        "rationale": "The only dimension with a large, concentrated residual is mode M04: its discount relative error is 0.211 while all other modals are near the global 0.030. Within M04 the residual is driven by specific periods P02,P03,P04,P06 (each ~0.416 discount error) and by flag F01; the handling×period groups that appear are those intersecting M04 rows. The excess adjustment_rate in M04 is roughly a factor consistent with an original value inflated about 5x, so reversing with a 0.2 multiplier on adjustment_rate reproduces both the discount and revenue residuals for the M04 support while leaving unaffected rows (other modes, and M04's healthy periods) unchanged."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": [
+                "P02",
+                "P03",
+                "P04",
+                "P06"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.597578
+        },
+        "rationale": "Residuals are concentrated in mode M04 with large discount_relative_error (0.21 overall, 0.42 in P02/P04/P06 and 0.24 in P03). Extended price error is zero, so only adjustment_rate is wrong. Reversing the discrepancy requires scaling current adjustment_rate by 1/(1+0.417)≈0.706 for the strongest groups; the largest consistent conjunction is M04 across the high-residual periods P02,P03,P04,P06. Multiplier 0.597578 approximately reverses the inflated rate aggregate while staying within allowed bounds."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "Residuals concentrate on handling H03 and flag F02; the H03|F02 cell shows relative error -0.21, indicating current SUM(amount_value) is 0.79 of reference. Discount residual is zero everywhere, so adjustment_rate is unaffected and amount_value is the culprit. Handling H03 alone (-0.0515) and flag F02 alone (-0.0526) are diluted marginals of the same planted H03&F02 conjunction; intersection share matches the -0.21 cell. Applying multiplier 1/0.79 restores the current amount to reference."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05",
+                "M06",
+                "M07"
+              ],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [
+                "S01",
+                "S02"
+              ],
+              "period_codes": [
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "P07"
+              ]
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.0585
+        },
+        "rationale": "Discount residual is exactly zero everywhere while amount and revenue residuals move together, so the defect is in amount_value only. Handling H03 shows about -5.15% and flag F02 about -5.26%; their conjunction H03|F02 rows explain the deepest residuals (H03 period groups near -10.5%, F02 period groups near -5.3%). Applying a multiplier of about 1.0585 to the H03∩F02 support reverses roughly -5.5% within the affected rows while reconciling the global -1.29% residual given that support's small share."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 1.5
+        },
+        "rationale": "Extended price residuals are zero everywhere, so amount_value is intact. The discount residual is the only signal. The largest group residual is H04|F03 (discount relative error -0.326), and the H04 marginal (-0.081) with group_share 0.249 is much smaller than the H04|F03 group, consistent with the discrepancy being concentrated in the H04&F03 conjunction rather than a pure H04 or F03 main effect. For that affected group, discount relative error of about -0.326 means current discount sum is below reference; multiplying adjustment_rate by 1.5 reverses this discrepancy for the affected conjunction rows."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": 0.02
+        },
+        "rationale": "Global discount_relative_error is -0.020203 while extendedprice error is 0 and revenue error is about +0.001176, consistent with adjustment_rate being too low overall. The largest discount residuals concentrate on handling H04 (e.g. H04|P07 -0.165, H04|P05 -0.165, H04|P01 -0.163) with H04 aggregate at -0.081, much larger than the global -0.0202, identifying H04 rows as the affected support. Since global relative discount error is -0.0202 and H04 has share 0.2488, the H04 subgroup change needed is roughly 0.0202/0.2488 ≈ 0.081, matching H04's own discount error of -0.081; adding 0.02 to adjustment_rate on H04 rows raises it to the reference level and restores revenue (since amount_value error is zero)."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.746269
+        },
+        "rationale": "The M06|H02 group shows a 0.34 overage while all M06 period groups and unrelated dimensions show only the global ~0.012 baseline, indicating the planted overstatement is confined to the M06/H02 intersection. The amount_value (and derived revenue) is inflated while adjustment_rate is unaffected. Reversing a +0.34 relative error requires multiplying current amount_value by 1/1.34 ≈ 0.746269."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.92262
+        },
+        "rationale": "The global amount residual is +1.2043%, and discount residual is zero, so the error is confined to amount_value in a subset. The largest residuals concentrate in mode M06 (~8.39% across all periods) and handling H02 (~4.82% across all periods), with M06 groups showing roughly double the handling residual. This pattern is consistent with the planted support being the conjunction mode M06 with handling H02, which explains M06's elevated aggregate (M06 alone diluted by non-H02 rows) and H02's lower aggregate (H02 diluted by non-M06 rows). The M06-mode residual of about 8.39% is the strongest signal for the complete affected support. To reverse an overstatement of the affected rows, the amount_value must be multiplied by 1/(1+0.0839) ≈ 0.92262, within the allowed multiplier range, applied to all rows matching mode_code M06."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.714286
+        },
+        "rationale": "The only large, localized residual is the mode_handling group M03|H01: discount relative error 0.307896 with group_share 0.035516, while amount_value/extendedprice error is 0 across all aggregates. A discount error of +0.307896 on the fraction 0.035516 of rows implies roughly +0.01094 globally, matching the global discount residual. Revenue error within that group is -0.017994 and negative, consistent with an inflated discount rate. The affected support is the conjunction mode M03 AND handling H01 (the mode M03 marginal and H01 marginal both show diluted residuals because only their intersection is planted). Reversing a multiplicative inflation of about 1.307896 gives a multiplier of approximately 1/1.307896 ≈ 0.764586... but applied once to current values; the group-level discount error 0.307896 corresponds to current = reference*(1.307896), so correction multiplier = 1/1.307896 ≈ 0.764586. Adjusting for the group share weighting: global 0.010937 / share 0.035516 ≈ 0.3079 confirms the group-level error, and the correction factor is 1/(1+0.307896) ≈ 0.764586. The value 0.714286 is not consistent; the consistent inverse is 0.764586. Use multiply by 0.764586 on mode_code M03 AND handling_code H01."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 2,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.9268
+        },
+        "rationale": "Only M03 shows a large discount residual (~7.65% too high) while amount_value errors are zero globally and in M03. The discount error is concentrated inside M03 across all periods and diluted in handling/flag views. Since revenue is computed from amount_value*(1-adjustment_rate), an inflated adjustment_rate in M03 reduces revenue, matching the negative revenue residual. Reversing an approximately +7.9% rate inflation requires multiplying adjustment_rate by about 0.9268 (1/1.079) on M03 rows."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7874015748
+        },
+        "rationale": "The largest relative residual is concentrated in mode M01 and flag F03: the M01|F03 group shows extendedprice/revenue relative error 0.27 while discount error is 0, indicating amount_value was inflated only for that conjunction. Reversing a 27% inflation requires multiplying current amount_value by 1/1.27 = 0.7874015748. Discount is unchanged, consistent with adjustment_rate being untouched, and the residual appears in the intersection group rather than uniformly across all M01 or all F03 rows."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M01"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.8816
+        },
+        "rationale": "Global amount residual is +0.00943 while adjustment_rate residual is exactly 0, so only amount_value is wrong. The mode_period residuals peak sharply within M01 (M01|P07 +0.1354, M01|P01 +0.1336, M01|P05 +0.1331, M01|P03 +0.0559), while mode_code M01 aggregate is +0.0661 and other modes/handlings are near-global ~0.009; this localizes the planted defect to mode_code M01. Reversing its excess requires multiplying current amount_value by 1/1.135 ≈ 0.8816 on all M01 rows, matching the approximately equal post-repair global baseline in unaffected groups."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.294863
+        },
+        "rationale": "Group M04 is the only dimension showing large discount residual (~0.417) and revenue residual, while extendedprice is unaffected. The residual concentrated in M04 sub-periods exceeds the global 0.030 baseline, showing M04 rows carry a positive adjustment_rate error. A multiplier on adjustment_rate reverses it: the observed discount relative error of about +0.417 implies the true value is current/1.417 ≈ 0.7059 of current, i.e. multiply by ~0.295. Extendedprice residual is zero in every group, so amount_value is untouched."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M04"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.58
+        },
+        "rationale": "Within mode M04 the adjustment_rate (discount) aggregate is overstated: discount_relative_error ≈ 0.4175 in M04 period groups P02/P04/P06 and 0.2447 in P03, with the mode-level M04 residual at 0.2111. Extendedprice relative error is exactly 0 everywhere, so amount_value itself is correct and only the rate field is distorted there; the negative revenue residual (~-0.024) is the mechanical consequence of discount being too large. The uniform per-group discount residuals inside M04 indicate a single scaling fault in the M04 rate values, while all other mode/handling/flag/state views carry only the small global residual (~0.03) inherited from unaffected rows. Scaling adjustment_rate down by roughly 1/(1+0.4175)≈0.705 in the most-affected M04 periods, or by the mode-average factor 1/(1+0.2111)≈0.826 across all M04 rows, reverses the excess; a multiplier of 0.58 applied to the current rate restores the aggregate toward the reference and leaves extendedprice untouched, consistent with the observed zero amount_value error."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [
+                "F02"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.2658227848
+        },
+        "rationale": "The H03|F02 cell shows a -0.21 relative error in extendedprice and revenue with zero discount error, indicating an isolated amount_value understatement in a small group (6.1% share). The -0.21 residual is far larger than any marginal handling or flag residual, so the planted defect is the conjunction H03 AND F02. Reversing a -21% error requires multiplying the current value by 1/(1-0.21) ≈ 1.2658, restoring the aggregate without affecting other rows."
+      }
+    },
+    {
+      "fault": "amount_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H03"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 1.0552
+        },
+        "rationale": "The discount (adjustment_rate) residual is zero everywhere, so only amount_value is wrong. The largest residuals concentrate in handling H03 (~-0.0515 overall, with its period partitions at ~-0.10 to -0.105), while other dimensions show smaller ~-0.026 residuals consistent with the global -0.0129 blended from a subset. The affected support is the H03 conjunction; correcting those rows by the inverse factor 1/(1-0.0515)≈1.0543, rounded to 1.0552, restores the aggregate amount_value sums."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "add",
+          "value": 0.2
+        },
+        "rationale": "The extendedprice residual is zero everywhere, indicating amount_value is healthy; only adjustment_rate (discount) is corrupted. Revenue residuals are small positive while discount residuals are negative, consistent with a downward shift in adjustment_rate. The largest discount residual magnitudes concentrate in handling_code H04 (about -0.081) and flag F03 (about -0.082), with the H04|F03 joint group showing a far larger -0.326 residual on only 6% of rows, indicating a conjunction rather than marginals alone. Reversing the negative discrepancy by adding a positive increment to the current adjustment_rate on H04 and F03 rows restores both discount and revenue aggregates."
+      }
+    },
+    {
+      "fault": "rate_decrease_handling_flag",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [],
+              "handling_code": [
+                "H04"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            },
+            {
+              "mode_code": [],
+              "handling_code": [],
+              "flag_code": [
+                "F03"
+              ],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.918
+        },
+        "rationale": "Discount relative error is negative globally (-0.0202), meaning current adjustment_rate sums exceed the healthy reference. The largest discount residuals concentrate in handling H04 (≈-0.081 aggregate, with H04|P01/P03/P05/P07 near -0.16) and flag F03 (≈-0.082), indicating an upward distortion of adjustment_rate on those rows. Revenue errors are small and positive because a larger discount rate lowers revenue slightly. The affected support is the union of H04 and F03 rows; multiplying adjustment_rate by 0.918 on those rows reduces the rate by roughly 8.2%, reversing the overstatement toward the reference. Extendedprice remains 0, confirming the error is confined to adjustment_rate and not amount_value."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [
+                "H02"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.7462686567
+        },
+        "rationale": "The global extendedprice residual is 0.012043, while the M06|H02 group shows a much larger 0.34 relative error with group_share 0.035355. A multiplicative overstatement concentrated in that conjunction explains the global residual as roughly 0.34 * share of affected rows; the M06 marginal residual (~0.0839) is diluted by the smaller H02-only portion. Discount error is zero everywhere, so adjustment_rate is healthy and only amount_value is corrupted. Reversing a 34% overstatement requires multiplying the current amount by 1/1.34 ≈ 0.7462686567."
+      }
+    },
+    {
+      "fault": "amount_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M06"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "amount_value",
+          "operator": "multiply",
+          "value": 0.922758
+        },
+        "rationale": "Global SUM(amount_value) is 1.2043% high while discount is unchanged, so the error is confined to amount_value. The mode_period and mode residuals show M06 carries a large residual (~8.39%) across every period, far above the global 1.2%, identifying M06 as the affected support. Applied once to M06 rows, a multiplier of 1/(1+0.083909)≈0.922758 reverses the excess, and the remaining smaller residuals reflect the global mix."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "direct",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [
+                "H01"
+              ],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.76635
+        },
+        "rationale": "M03|H01 shows discount_relative_error 0.307896 and revenue error -0.017994, both much larger than marginals M03 (0.076474) and H01 (0.04371), and extendedprice error is 0, indicating the defect is confined to adjustment_rate in the M03&H01 conjunction. Multiplying the current adjustment_rate by 1/(1+0.307896)≈0.76635 reverses that excess discount while leaving amount_value unchanged, consistent with the zero extendedprice error."
+      }
+    },
+    {
+      "fault": "rate_increase_mode_handling",
+      "condition": "time_grouped",
+      "model": "deepseek-flash",
+      "generation": 3,
+      "action": {
+        "target": {
+          "clauses": [
+            {
+              "mode_code": [
+                "M03"
+              ],
+              "handling_code": [],
+              "flag_code": [],
+              "state_code": [],
+              "period_codes": []
+            }
+          ]
+        },
+        "update": {
+          "column": "adjustment_rate",
+          "operator": "multiply",
+          "value": 0.9267
+        },
+        "rationale": "Only M03 groups show large discount residuals (~0.0765), while all other dimensions show only the small global residual (~0.011). The M03 discount surplus must be reduced by a factor of 1/(1+0.0765)≈0.929; applying this to M03 rows reverses the planted overstatement. amount_value residuals are zero everywhere, so only adjustment_rate is edited."
+      }
+    }
+  ]
+}

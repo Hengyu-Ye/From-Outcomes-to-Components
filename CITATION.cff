@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "From Outcomes to Components: A Counterfactual Evaluation Framework for LLM-Proposed Repairs"
+type: software
+authors:
+  - family-names: Ye
+    given-names: Hengyu
+    affiliation: "ShanghaiTech University"
+  - family-names: Hu
+    given-names: Songhua
+    affiliation: "City University of Hong Kong"
+    email: "Songhua.Hu@cityu.edu.hk"
+license: MIT
+repository-code: "https://github.com/Hengyu-Ye/From-Outcomes-to-Components"
+abstract: >-
+  Code and data release for the paper "From Outcomes to Components: A
+  Counterfactual Evaluation Framework for LLM-Proposed Repairs". The package
+  bundles frozen inputs, recorded repair actions, saved link-flow vectors, and
+  local executors for the traffic-assignment and database-repair studies, so
+  the reported results can be reproduced offline. Model requests are opt-in.
+keywords:
+  - LLM agents
+  - counterfactual evaluation
+  - component replacement
+  - traffic assignment
+  - database repair
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "From Outcomes to Components: A Counterfactual Evaluation Framework for LLM-Proposed Repairs"
+  authors:
+    - family-names: Ye
+      given-names: Hengyu
+    - family-names: Hu
+      given-names: Songhua
+  journal: "Transactions on Machine Learning Research"
+  issn: "2835-8856"
+  year: 2026
+  url: "https://openreview.net/forum?id=asgiTyY5T8"

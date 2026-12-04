@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "case": "H1",
+      "support_case": "PX1",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [
+              "M01"
+            ],
+            "handling_code": [],
+            "flag_code": [
+              "F03"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "amount_value",
+      "factor_even": 1.15,
+      "factor_odd": 1.35
+    },
+    {
+      "case": "H2",
+      "support_case": "PX2",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [
+              "M04"
+            ],
+            "handling_code": [],
+            "flag_code": [
+              "F01"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "adjustment_rate",
+      "factor_even": 1.2,
+      "factor_odd": 1.45
+    },
+    {
+      "case": "H3",
+      "support_case": "PX3",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [],
+            "handling_code": [
+              "H03"
+            ],
+            "flag_code": [
+              "F02"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "amount_value",
+      "factor_even": 0.7,
+      "factor_odd": 0.85
+    },
+    {
+      "case": "H4",
+      "support_case": "PX4",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [],
+            "handling_code": [
+              "H04"
+            ],
+            "flag_code": [
+              "F03"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "adjustment_rate",
+      "factor_even": 0.75,
+      "factor_odd": 0.9
+    },
+    {
+      "case": "H5",
+      "support_case": "PX1",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [
+              "M01"
+            ],
+            "handling_code": [],
+            "flag_code": [
+              "F03"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "amount_value",
+      "factor_even": 1.225,
+      "factor_odd": 1.525
+    },
+    {
+      "case": "H6",
+      "support_case": "PX2",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [
+              "M04"
+            ],
+            "handling_code": [],
+            "flag_code": [
+              "F01"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "adjustment_rate",
+      "factor_even": 1.3,
+      "factor_odd": 1.675
+    },
+    {
+      "case": "H7",
+      "support_case": "PX3",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [],
+            "handling_code": [
+              "H03"
+            ],
+            "flag_code": [
+              "F02"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "amount_value",
+      "factor_even": 0.55,
+      "factor_odd": 0.775
+    },
+    {
+      "case": "H8",
+      "support_case": "PX4",
+      "target": {
+        "clauses": [
+          {
+            "mode_code": [],
+            "handling_code": [
+              "H04"
+            ],
+            "flag_code": [
+              "F03"
+            ],
+            "state_code": [],
+            "period_codes": []
+          }
+        ]
+      },
+      "column": "adjustment_rate",
+      "factor_even": 0.625,
+      "factor_odd": 0.85
+    }
+  ],
+  "partition": "line_parity 0=even, 1=odd; healthy values in transactions.parquet"
+}

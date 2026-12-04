@@ -1,0 +1,50 @@
+{
+  "fixed_evidence": [
+    {
+      "name": "broad_deficit",
+      "scenario": "fixed_evidence/broad_deficit"
+    },
+    {
+      "name": "broad_surplus",
+      "scenario": "fixed_evidence/broad_surplus"
+    },
+    {
+      "name": "capacity_reduction",
+      "scenario": "fixed_evidence/capacity_reduction"
+    },
+    {
+      "name": "localized_deficit",
+      "scenario": "fixed_evidence/localized_deficit"
+    },
+    {
+      "name": "localized_surplus",
+      "scenario": "fixed_evidence/localized_surplus"
+    },
+    {
+      "name": "sensor_bias",
+      "scenario": "fixed_evidence/sensor_bias"
+    },
+    {
+      "name": "healthy",
+      "scenario": "fixed_evidence/healthy"
+    }
+  ],
+  "demand_repairs": [
+    {
+      "name": "surplus_two_origins",
+      "scenario": "demand_repairs/surplus_two_origins"
+    },
+    {
+      "name": "surplus_five_origins",
+      "scenario": "demand_repairs/surplus_five_origins"
+    },
+    {
+      "name": "deficit_two_origins",
+      "scenario": "demand_repairs/deficit_two_origins"
+    },
+    {
+      "name": "deficit_three_origins",
+      "scenario": "demand_repairs/deficit_three_origins"
+    }
+  ]
+}

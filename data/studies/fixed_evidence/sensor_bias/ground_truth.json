@@ -1,0 +1,15 @@
+{
+  "fault_class": "sensor_bias",
+  "target_zones": [],
+  "target_sensor_ids": [
+    28,
+    11,
+    41,
+    52,
+    32,
+    29
+  ],
+  "target_od_pairs": [],
+  "road_class": "speed_lo",
+  "magnitude": 1.8781254295653542
+}

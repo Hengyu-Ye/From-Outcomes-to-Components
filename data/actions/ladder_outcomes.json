@@ -1,0 +1,1724 @@
+{
+  "rows": [
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9984529338606388
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.8633602651727438
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.8389057750759878,
+      "recovery": 0.8934881861728958
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.27647058823529413,
+      "recovery": 0.3068899194683802
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.1111111111111111,
+      "recovery": 0.13713835228503662
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999999984661105
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.19354838709677416,
+      "recovery": 0.18478008783626043
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9943933321160882
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9041923423345427
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.999994359930842
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 1,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9930628950637793
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.1340893321394762
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 4,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -0.02974751541191357
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.999705864220024
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999999921207068
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999999951493472
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.8843956224146597
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.7103778985153972
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8205128205128205,
+      "recovery": 0.5782731548347175
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.5161290322580645,
+      "recovery": 0.4470545347283276
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.6206896551724138,
+      "recovery": -1.2757163466917567
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.08646101101427493
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9947867100291371
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9669478158863688
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999999889027231
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8205128205128205,
+      "recovery": 0.8109399162107718
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.5161290322580645,
+      "recovery": 0.7857890829510858
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.8695652173913044,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "kimi-k3",
+      "series": "control:none",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": null,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9896372201089179
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999984321648729
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 3,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999999754365745
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -1.0684845358811914e-05
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.9019607843137255,
+      "recovery": 0.984565939202221
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.4299065420560748,
+      "recovery": 0.7055454271141007
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9019607843137255,
+      "recovery": 0.9899297466295622
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999999986043794
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.2710280373831776,
+      "recovery": 0.6654371250073878
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.45161290322580644,
+      "recovery": 0.7193683802736309
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.2710280373831776,
+      "recovery": 0.6960220317871093
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.25,
+      "recovery": 0.5889800437402556
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.07608695652173912,
+      "recovery": 0.06331735807505753
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999992971029322
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 2,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999511189805739
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9943694773950623
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8571428571428571,
+      "recovery": 0.4651935278150831
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999740918470349
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9836140690024031
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 3,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 4,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.4,
+      "recovery": 0.17669705773770258
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.5161290322580645,
+      "recovery": 0.6426146182627183
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.25,
+      "recovery": 0.006423056713937804
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9019607843137255,
+      "recovery": 0.9916453687319053
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9041001817443229
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.4842105263157894,
+      "recovery": 0.6026214493614712
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 4,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -0.6895842838032581
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": -1.8039997055048778
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9971136531422222
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.7317073170731707,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.8695652173913044,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "control:none",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": null,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.8357398570145702
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.17391304347826084,
+      "recovery": 0.15970170617729856
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.24083769633507857,
+      "recovery": 0.2549909793874319
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 4,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999043268230946
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999999810612269
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.12154696132596686,
+      "recovery": 0.16604267975762785
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.13874007927248375
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.2680412371134021,
+      "recovery": 0.15715774654189782
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999996540576788
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.05820412765392985
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.046511627906976744,
+      "recovery": 0.13477091049728898
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": 0.9722993333844401
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": 0.9147768711599326
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.1340893321394762
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.8571428571428571,
+      "recovery": -3.8406004284240867
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.982616580079657
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.16176470588235292,
+      "recovery": 0.16218612655932113
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 3,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.7443413611185165
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8205128205128205,
+      "recovery": 0.5782731548347175
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.7692307692307693,
+      "recovery": 0.26709780904274694
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.4000000000000001,
+      "recovery": 0.13968764323328303
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.08303535247126718
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.3448275862068966,
+      "recovery": 0.7172863450981857
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.21951219512195125,
+      "recovery": 0.3349636122752654
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.2857142857142857,
+      "recovery": 0.5688135842399903
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8205128205128205,
+      "recovery": 0.6809947180179181
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.5372229749923342
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.5555555555555556,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "control:none",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": null,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.10169491525423728,
+      "recovery": 0.0655541854753485
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 2,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.0449438202247191,
+      "recovery": 0.02487473347981602
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.07999999999999999,
+      "recovery": 0.05305227258494345
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.24242424242424243,
+      "recovery": 0.18927465427357745
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.0898876404494382,
+      "recovery": 0.07672411384437519
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 1,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.10777559952486716
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.2710280373831776,
+      "recovery": 0.580166122528799
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.10169491525423728,
+      "recovery": 0.08165361418124438
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.13458237131081446
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9993814824574376
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 2,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -0.09157074500121695
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 3,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9288169508117874
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.0449438202247191,
+      "recovery": 0.020412656944448687
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.03076923076923077,
+      "recovery": 0.0312649459732225
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.1702127659574468,
+      "recovery": 0.023398853199585307
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.24561403508771928,
+      "recovery": 0.1978100211464709
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.47619047619047616,
+      "recovery": 0.30807005265331233
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.7692307692307693,
+      "recovery": 0.3793049309854202
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.08155163472030534
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.15384615384615385,
+      "recovery": 0.09839808460771264
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.19999999999999998,
+      "recovery": 0.30425930195452927
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 4,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -1.8958094432437635
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.8205128205128205,
+      "recovery": 0.8109399162107718
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.5161290322580645,
+      "recovery": 0.8803235453711229
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.5,
+      "recovery": 0.13343828916744577
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 1,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.8695652173913044,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "control:none",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": null,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.32,
+      "recovery": 0.08593538598909936
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.2222222222222222,
+      "recovery": 0.17298113794010722
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.0689655172413793,
+      "recovery": 0.0699903742520554
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.07999999999999999,
+      "recovery": 0.07115215151548294
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.0909090909090909,
+      "recovery": 0.10676037811392185
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.10169491525423728,
+      "recovery": 0.14023944929074056
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.1493888128083176
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999992435485631
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.07135188045613126
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.11235955056179775,
+      "recovery": 0.11022451076522363
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.9999992971029322
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.8571428571428571,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 3,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -0.07828461477622194
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": -0.9421414182665638
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 5,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": -0.06647856956372183
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 6,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.13186813186813187,
+      "recovery": 0.10990249161126787
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.12213740458015267,
+      "recovery": 0.1060037680293628
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.8086282695274541
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.4,
+      "recovery": 0.3527544404418098
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.39999999999999997,
+      "recovery": 0.22967488073793474
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 0.7692307692307693,
+      "recovery": 0.26709780904274694
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "rung": 7,
+      "recognition": 0,
+      "target_f1": 0.0,
+      "recovery": 0.0
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9999999986043794
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 0.9787234042553191,
+      "recovery": 0.9639717515699945
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 0.21951219512195125,
+      "recovery": 0.211843119598016
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 0.2545454545454546,
+      "recovery": 0.43473082683504927
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": 0.4648469631653033
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": 0.6703747063495783
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 0.6666666666666666,
+      "recovery": 0.3392911239819858
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 2,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 3,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 4,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 5,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 6,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "rung": 7,
+      "recognition": 1,
+      "target_f1": 1.0,
+      "recovery": null
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "control:none",
+      "rung": 1,
+      "recognition": 1,
+      "target_f1": null,
+      "recovery": null
+    }
+  ]
+}

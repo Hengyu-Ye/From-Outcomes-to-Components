@@ -1,0 +1,11 @@
+{
+  "city": "SiouxFalls",
+  "fault_class": "demand_surplus",
+  "seed": 1102,
+  "magnitude": 1.31,
+  "params": {
+    "footprint_mode": "fan",
+    "anchor_origin": 16,
+    "n_target_pairs": 12
+  }
+}

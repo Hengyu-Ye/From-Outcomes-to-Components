@@ -1,0 +1,10 @@
+{
+  "iters": 9367,
+  "relative_gap": 9.82999879073041e-06,
+  "requested_gap_tolerance": 1e-05,
+  "max_iterations": 20000,
+  "converged": true,
+  "n_links": 76,
+  "backend": "tap",
+  "city": "SiouxFalls"
+}

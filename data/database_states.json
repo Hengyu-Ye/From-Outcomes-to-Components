@@ -1,0 +1,4128 @@
+{
+  "conditions": [
+    "direct",
+    "time_grouped"
+  ],
+  "states": {
+    "amount_increase_mode_flag": {
+      "direct": {
+        "case_id": "case_01_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.009429,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009433
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_flag",
+              "group": "M01|F03",
+              "group_share": 0.035161,
+              "extendedprice_relative_error": 0.27,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.27
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": 0.135446,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.135461
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": 0.133626,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.133622
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.13311,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.133171
+            },
+            {
+              "view": "mode_code",
+              "group": "M01",
+              "group_share": 0.142679,
+              "extendedprice_relative_error": 0.06606,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.066075
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P03",
+              "group_share": 0.021846,
+              "extendedprice_relative_error": 0.055914,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.055882
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.038177,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.038188
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P01",
+              "group_share": 0.037116,
+              "extendedprice_relative_error": 0.019828,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019821
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P01",
+              "group_share": 0.037298,
+              "extendedprice_relative_error": 0.019642,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019629
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P07",
+              "group_share": 0.031925,
+              "extendedprice_relative_error": 0.019567,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019568
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P05",
+              "group_share": 0.038055,
+              "extendedprice_relative_error": 0.019336,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01938
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P07",
+              "group_share": 0.031585,
+              "extendedprice_relative_error": 0.019346,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019367
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.019329,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019328
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P07",
+              "group_share": 0.031941,
+              "extendedprice_relative_error": 0.019275,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019299
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P05",
+              "group_share": 0.038164,
+              "extendedprice_relative_error": 0.019236,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019262
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.019217,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019231
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P01",
+              "group_share": 0.037183,
+              "extendedprice_relative_error": 0.018963,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01896
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P01",
+              "group_share": 0.03715,
+              "extendedprice_relative_error": 0.01889,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018906
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.018885,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018893
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.018869,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018891
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P07",
+              "group_share": 0.031775,
+              "extendedprice_relative_error": 0.018677,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018688
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P05",
+              "group_share": 0.038382,
+              "extendedprice_relative_error": 0.0186,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018614
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P05",
+              "group_share": 0.038653,
+              "extendedprice_relative_error": 0.01831,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018315
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": 0.009524,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009526
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.009499,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009505
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.009362,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009367
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.00933,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009334
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P03",
+              "group_share": 0.038442,
+              "extendedprice_relative_error": 0.008291,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.008293
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.008222,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.008209
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.007963,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007958
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": 0.00769,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007689
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P03",
+              "group_share": 0.038284,
+              "extendedprice_relative_error": 0.007651,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007642
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_01_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.009429,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009433
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": 0.135446,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.135461
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": 0.133626,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.133622
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.13311,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.133171
+            },
+            {
+              "view": "mode_code",
+              "group": "M01",
+              "group_share": 0.142679,
+              "extendedprice_relative_error": 0.06606,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.066075
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P03",
+              "group_share": 0.021846,
+              "extendedprice_relative_error": 0.055914,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.055882
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P01",
+              "group_share": 0.074489,
+              "extendedprice_relative_error": 0.038585,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.038573
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.038177,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.038188
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P03",
+              "group_share": 0.031796,
+              "extendedprice_relative_error": 0.038183,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.038152
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.038104,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.03813
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.037836,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.037876
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P01",
+              "group_share": 0.037116,
+              "extendedprice_relative_error": 0.019828,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019821
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P01",
+              "group_share": 0.037298,
+              "extendedprice_relative_error": 0.019642,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019629
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P07",
+              "group_share": 0.031925,
+              "extendedprice_relative_error": 0.019567,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019568
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P05",
+              "group_share": 0.038055,
+              "extendedprice_relative_error": 0.019336,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01938
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P07",
+              "group_share": 0.031585,
+              "extendedprice_relative_error": 0.019346,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019367
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.019329,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019328
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P07",
+              "group_share": 0.031941,
+              "extendedprice_relative_error": 0.019275,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019299
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P05",
+              "group_share": 0.038164,
+              "extendedprice_relative_error": 0.019236,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019262
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.019217,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.019231
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P01",
+              "group_share": 0.037183,
+              "extendedprice_relative_error": 0.018963,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01896
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P01",
+              "group_share": 0.03715,
+              "extendedprice_relative_error": 0.01889,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018906
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.018885,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018893
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.018869,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018891
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P07",
+              "group_share": 0.031775,
+              "extendedprice_relative_error": 0.018677,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018688
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P05",
+              "group_share": 0.038382,
+              "extendedprice_relative_error": 0.0186,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018614
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P05",
+              "group_share": 0.038653,
+              "extendedprice_relative_error": 0.01831,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.018315
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": 0.009524,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009526
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.009499,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009505
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.009362,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009367
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.00933,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.009334
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P03",
+              "group_share": 0.038442,
+              "extendedprice_relative_error": 0.008291,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.008293
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.008222,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.008209
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.007963,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007958
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": 0.00769,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007689
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P03",
+              "group_share": 0.038284,
+              "extendedprice_relative_error": 0.007651,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.007642
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    },
+    "rate_increase_mode_flag": {
+      "direct": {
+        "case_id": "case_02_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030139,
+              "revenue_relative_error": -0.001758
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_period",
+              "group": "M04|P06",
+              "group_share": 0.021731,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.417523,
+              "revenue_relative_error": -0.024337
+            },
+            {
+              "view": "mode_flag",
+              "group": "M04|F01",
+              "group_share": 0.072343,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.416678,
+              "revenue_relative_error": -0.024343
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P02",
+              "group_share": 0.016534,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.416016,
+              "revenue_relative_error": -0.024348
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P04",
+              "group_share": 0.021446,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.415499,
+              "revenue_relative_error": -0.024346
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P03",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.244654,
+              "revenue_relative_error": -0.014074
+            },
+            {
+              "view": "mode_code",
+              "group": "M04",
+              "group_share": 0.142719,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.211101,
+              "revenue_relative_error": -0.012335
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P02",
+              "group_share": 0.029056,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.06096,
+              "revenue_relative_error": -0.003538
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P06",
+              "group_share": 0.037491,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060892,
+              "revenue_relative_error": -0.003649
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P06",
+              "group_share": 0.038069,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060376,
+              "revenue_relative_error": -0.003569
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P02",
+              "group_share": 0.028576,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060259,
+              "revenue_relative_error": -0.003471
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P06",
+              "group_share": 0.037947,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.06024,
+              "revenue_relative_error": -0.003552
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P04",
+              "group_share": 0.037578,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060203,
+              "revenue_relative_error": -0.003518
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059741,
+              "revenue_relative_error": -0.003528
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059708,
+              "revenue_relative_error": -0.003451
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059441,
+              "revenue_relative_error": -0.003469
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059413,
+              "revenue_relative_error": -0.00347
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059108,
+              "revenue_relative_error": -0.00346
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P02",
+              "group_share": 0.028608,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059054,
+              "revenue_relative_error": -0.003335
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P04",
+              "group_share": 0.037812,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058984,
+              "revenue_relative_error": -0.003505
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P04",
+              "group_share": 0.037509,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058956,
+              "revenue_relative_error": -0.003457
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P02",
+              "group_share": 0.029509,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058574,
+              "revenue_relative_error": -0.003459
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P04",
+              "group_share": 0.037814,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058294,
+              "revenue_relative_error": -0.003362
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P06",
+              "group_share": 0.037952,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.057462,
+              "revenue_relative_error": -0.003344
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.035771,
+              "revenue_relative_error": -0.002031
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.034475,
+              "revenue_relative_error": -0.001983
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.034322,
+              "revenue_relative_error": -0.002009
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P03",
+              "group_share": 0.038284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.03402,
+              "revenue_relative_error": -0.001925
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P03",
+              "group_share": 0.038442,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.033799,
+              "revenue_relative_error": -0.001965
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030263,
+              "revenue_relative_error": -0.001777
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030192,
+              "revenue_relative_error": -0.001755
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030173,
+              "revenue_relative_error": -0.001755
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.02993,
+              "revenue_relative_error": -0.001747
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.000766,
+              "revenue_relative_error": -4.2e-05
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_02_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030139,
+              "revenue_relative_error": -0.001758
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_period",
+              "group": "M04|P06",
+              "group_share": 0.021731,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.417523,
+              "revenue_relative_error": -0.024337
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P02",
+              "group_share": 0.016534,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.416016,
+              "revenue_relative_error": -0.024348
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P04",
+              "group_share": 0.021446,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.415499,
+              "revenue_relative_error": -0.024346
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P03",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.244654,
+              "revenue_relative_error": -0.014074
+            },
+            {
+              "view": "mode_code",
+              "group": "M04",
+              "group_share": 0.142719,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.211101,
+              "revenue_relative_error": -0.012335
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P02",
+              "group_share": 0.029056,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.06096,
+              "revenue_relative_error": -0.003538
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P06",
+              "group_share": 0.037491,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060892,
+              "revenue_relative_error": -0.003649
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P06",
+              "group_share": 0.038069,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060376,
+              "revenue_relative_error": -0.003569
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P02",
+              "group_share": 0.028576,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060259,
+              "revenue_relative_error": -0.003471
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P06",
+              "group_share": 0.037947,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.06024,
+              "revenue_relative_error": -0.003552
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P04",
+              "group_share": 0.037578,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.060203,
+              "revenue_relative_error": -0.003518
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059741,
+              "revenue_relative_error": -0.003528
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059741,
+              "revenue_relative_error": -0.003528
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059708,
+              "revenue_relative_error": -0.003451
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059708,
+              "revenue_relative_error": -0.003451
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059441,
+              "revenue_relative_error": -0.003469
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059413,
+              "revenue_relative_error": -0.00347
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P03",
+              "group_share": 0.089065,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059148,
+              "revenue_relative_error": -0.003406
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059108,
+              "revenue_relative_error": -0.00346
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059108,
+              "revenue_relative_error": -0.00346
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P02",
+              "group_share": 0.028608,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.059054,
+              "revenue_relative_error": -0.003335
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P04",
+              "group_share": 0.037812,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058984,
+              "revenue_relative_error": -0.003505
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P04",
+              "group_share": 0.037509,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058956,
+              "revenue_relative_error": -0.003457
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P02",
+              "group_share": 0.029509,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058574,
+              "revenue_relative_error": -0.003459
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P04",
+              "group_share": 0.037814,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.058294,
+              "revenue_relative_error": -0.003362
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P06",
+              "group_share": 0.037952,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.057462,
+              "revenue_relative_error": -0.003344
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.035771,
+              "revenue_relative_error": -0.002031
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.034475,
+              "revenue_relative_error": -0.001983
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.034322,
+              "revenue_relative_error": -0.002009
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P03",
+              "group_share": 0.038284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.03402,
+              "revenue_relative_error": -0.001925
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P03",
+              "group_share": 0.038442,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.033799,
+              "revenue_relative_error": -0.001965
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030263,
+              "revenue_relative_error": -0.001777
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030192,
+              "revenue_relative_error": -0.001755
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.030173,
+              "revenue_relative_error": -0.001755
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.02993,
+              "revenue_relative_error": -0.001747
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    },
+    "amount_decrease_handling_flag": {
+      "direct": {
+        "case_id": "case_03_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": -0.012945,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.012947
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "handling_flag",
+              "group": "H03|F02",
+              "group_share": 0.061338,
+              "extendedprice_relative_error": -0.21,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.21
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P05",
+              "group_share": 0.038164,
+              "extendedprice_relative_error": -0.105577,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.105561
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P01",
+              "group_share": 0.037298,
+              "extendedprice_relative_error": -0.104835,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.104837
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P07",
+              "group_share": 0.031925,
+              "extendedprice_relative_error": -0.102843,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.102821
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": -0.052598,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.05261
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": -0.05153,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.051528
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": -0.044047,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.044048
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P05",
+              "group_share": 0.021628,
+              "extendedprice_relative_error": -0.027717,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027692
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P05",
+              "group_share": 0.022019,
+              "extendedprice_relative_error": -0.02761,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027595
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": -0.027336,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027375
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P01",
+              "group_share": 0.021181,
+              "extendedprice_relative_error": -0.027167,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027168
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": -0.027026,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02705
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P01",
+              "group_share": 0.021296,
+              "extendedprice_relative_error": -0.026673,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026698
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": -0.026433,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026441
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": -0.026414,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026413
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": -0.026343,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026349
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": -0.026257,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026246
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": -0.026257,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026242
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P07",
+              "group_share": 0.018168,
+              "extendedprice_relative_error": -0.026078,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026062
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": -0.02594,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025972
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": -0.02596,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025958
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": -0.025928,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02593
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": -0.025881,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02588
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P01",
+              "group_share": 0.021341,
+              "extendedprice_relative_error": -0.025879,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025873
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P05",
+              "group_share": 0.021917,
+              "extendedprice_relative_error": -0.025847,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025851
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P05",
+              "group_share": 0.021932,
+              "extendedprice_relative_error": -0.025814,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025834
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P01",
+              "group_share": 0.021215,
+              "extendedprice_relative_error": -0.025752,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025769
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": -0.025735,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025728
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": -0.025475,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025451
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P07",
+              "group_share": 0.018021,
+              "extendedprice_relative_error": -0.025264,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02527
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P07",
+              "group_share": 0.018367,
+              "extendedprice_relative_error": -0.025202,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025188
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P07",
+              "group_share": 0.018173,
+              "extendedprice_relative_error": -0.025088,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025079
+            },
+            {
+              "view": "mode_code",
+              "group": "M01",
+              "group_share": 0.142679,
+              "extendedprice_relative_error": -0.013094,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.013103
+            },
+            {
+              "view": "mode_code",
+              "group": "M07",
+              "group_share": 0.143119,
+              "extendedprice_relative_error": -0.013021,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.013016
+            },
+            {
+              "view": "mode_code",
+              "group": "M04",
+              "group_share": 0.142719,
+              "extendedprice_relative_error": -0.012986,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.012987
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_03_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": -0.012945,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.012947
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "handling_period",
+              "group": "H03|P05",
+              "group_share": 0.038164,
+              "extendedprice_relative_error": -0.105577,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.105561
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P01",
+              "group_share": 0.037298,
+              "extendedprice_relative_error": -0.104835,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.104837
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P07",
+              "group_share": 0.031925,
+              "extendedprice_relative_error": -0.102843,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.102821
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P01",
+              "group_share": 0.074258,
+              "extendedprice_relative_error": -0.052786,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.052812
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P03",
+              "group_share": 0.031993,
+              "extendedprice_relative_error": -0.052692,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.052714
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P05",
+              "group_share": 0.076524,
+              "extendedprice_relative_error": -0.052692,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.052697
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": -0.052598,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.05261
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P07",
+              "group_share": 0.063308,
+              "extendedprice_relative_error": -0.052214,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.052214
+            },
+            {
+              "view": "handling_code",
+              "group": "H03",
+              "group_share": 0.250921,
+              "extendedprice_relative_error": -0.05153,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.051528
+            },
+            {
+              "view": "handling_period",
+              "group": "H03|P03",
+              "group_share": 0.038262,
+              "extendedprice_relative_error": -0.044047,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.044048
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P05",
+              "group_share": 0.021628,
+              "extendedprice_relative_error": -0.027717,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027692
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P05",
+              "group_share": 0.022019,
+              "extendedprice_relative_error": -0.02761,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027595
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": -0.027336,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027375
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P01",
+              "group_share": 0.021181,
+              "extendedprice_relative_error": -0.027167,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.027168
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": -0.027026,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02705
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P01",
+              "group_share": 0.021296,
+              "extendedprice_relative_error": -0.026673,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026698
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": -0.026433,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026441
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": -0.026414,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026413
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": -0.026343,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026349
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": -0.026257,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026246
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": -0.026257,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026242
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P07",
+              "group_share": 0.018168,
+              "extendedprice_relative_error": -0.026078,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.026062
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": -0.02594,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025972
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": -0.02596,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025958
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": -0.025928,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02593
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": -0.025881,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02588
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P01",
+              "group_share": 0.021341,
+              "extendedprice_relative_error": -0.025879,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025873
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P05",
+              "group_share": 0.021917,
+              "extendedprice_relative_error": -0.025847,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025851
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P05",
+              "group_share": 0.021932,
+              "extendedprice_relative_error": -0.025814,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025834
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P01",
+              "group_share": 0.021215,
+              "extendedprice_relative_error": -0.025752,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025769
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": -0.025735,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025728
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": -0.025475,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025451
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P07",
+              "group_share": 0.018021,
+              "extendedprice_relative_error": -0.025264,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.02527
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P07",
+              "group_share": 0.018367,
+              "extendedprice_relative_error": -0.025202,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025188
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P07",
+              "group_share": 0.018173,
+              "extendedprice_relative_error": -0.025088,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": -0.025079
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    },
+    "rate_decrease_handling_flag": {
+      "direct": {
+        "case_id": "case_04_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.020203,
+              "revenue_relative_error": 0.001176
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "handling_flag",
+              "group": "H04|F03",
+              "group_share": 0.061963,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.326179,
+              "revenue_relative_error": 0.019048
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P07",
+              "group_share": 0.031585,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.165034,
+              "revenue_relative_error": 0.009668
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P05",
+              "group_share": 0.038653,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.164903,
+              "revenue_relative_error": 0.009577
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P01",
+              "group_share": 0.03715,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.162554,
+              "revenue_relative_error": 0.009429
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081936,
+              "revenue_relative_error": 0.004762
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081068,
+              "revenue_relative_error": 0.004726
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.068315,
+              "revenue_relative_error": 0.003992
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042497,
+              "revenue_relative_error": 0.002507
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P07",
+              "group_share": 0.018173,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042045,
+              "revenue_relative_error": 0.002495
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P01",
+              "group_share": 0.021296,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042007,
+              "revenue_relative_error": 0.002455
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P05",
+              "group_share": 0.022019,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.04199,
+              "revenue_relative_error": 0.00245
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P05",
+              "group_share": 0.021932,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.04177,
+              "revenue_relative_error": 0.002426
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P05",
+              "group_share": 0.021628,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041661,
+              "revenue_relative_error": 0.002396
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041513,
+              "revenue_relative_error": 0.00241
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041361,
+              "revenue_relative_error": 0.002401
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041351,
+              "revenue_relative_error": 0.002469
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041293,
+              "revenue_relative_error": 0.002424
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041105,
+              "revenue_relative_error": 0.002386
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P05",
+              "group_share": 0.021917,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040991,
+              "revenue_relative_error": 0.002371
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040912,
+              "revenue_relative_error": 0.002399
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P01",
+              "group_share": 0.021181,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040881,
+              "revenue_relative_error": 0.002374
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P07",
+              "group_share": 0.018021,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040649,
+              "revenue_relative_error": 0.00236
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040611,
+              "revenue_relative_error": 0.00234
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040566,
+              "revenue_relative_error": 0.002356
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P01",
+              "group_share": 0.021341,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040538,
+              "revenue_relative_error": 0.002324
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040475,
+              "revenue_relative_error": 0.002356
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040461,
+              "revenue_relative_error": 0.002395
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040355,
+              "revenue_relative_error": 0.002291
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P07",
+              "group_share": 0.018168,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039995,
+              "revenue_relative_error": 0.002347
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P07",
+              "group_share": 0.018367,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039891,
+              "revenue_relative_error": 0.002334
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039844,
+              "revenue_relative_error": 0.002303
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P01",
+              "group_share": 0.021215,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.03963,
+              "revenue_relative_error": 0.002306
+            },
+            {
+              "view": "mode_code",
+              "group": "M06",
+              "group_share": 0.143177,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.020501,
+              "revenue_relative_error": 0.001197
+            },
+            {
+              "view": "mode_code",
+              "group": "M05",
+              "group_share": 0.14312,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.020331,
+              "revenue_relative_error": 0.001194
+            },
+            {
+              "view": "mode_code",
+              "group": "M04",
+              "group_share": 0.142719,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.020287,
+              "revenue_relative_error": 0.001181
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_04_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.020203,
+              "revenue_relative_error": 0.001176
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "handling_period",
+              "group": "H04|P07",
+              "group_share": 0.031585,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.165034,
+              "revenue_relative_error": 0.009668
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P05",
+              "group_share": 0.038653,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.164903,
+              "revenue_relative_error": 0.009577
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P01",
+              "group_share": 0.03715,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.162554,
+              "revenue_relative_error": 0.009429
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.082976,
+              "revenue_relative_error": 0.004831
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081936,
+              "revenue_relative_error": 0.004762
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P03",
+              "group_share": 0.031796,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.08186,
+              "revenue_relative_error": 0.004743
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081519,
+              "revenue_relative_error": 0.004756
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P01",
+              "group_share": 0.074489,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081255,
+              "revenue_relative_error": 0.004703
+            },
+            {
+              "view": "handling_code",
+              "group": "H04",
+              "group_share": 0.248831,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.081068,
+              "revenue_relative_error": 0.004726
+            },
+            {
+              "view": "handling_period",
+              "group": "H04|P03",
+              "group_share": 0.037867,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.068315,
+              "revenue_relative_error": 0.003992
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042497,
+              "revenue_relative_error": 0.002507
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P07",
+              "group_share": 0.018173,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042045,
+              "revenue_relative_error": 0.002495
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P01",
+              "group_share": 0.021296,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.042007,
+              "revenue_relative_error": 0.002455
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P05",
+              "group_share": 0.022019,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.04199,
+              "revenue_relative_error": 0.00245
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P05",
+              "group_share": 0.021932,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.04177,
+              "revenue_relative_error": 0.002426
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P05",
+              "group_share": 0.021628,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041661,
+              "revenue_relative_error": 0.002396
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041513,
+              "revenue_relative_error": 0.00241
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041361,
+              "revenue_relative_error": 0.002401
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041351,
+              "revenue_relative_error": 0.002469
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041293,
+              "revenue_relative_error": 0.002424
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P07",
+              "group_share": 0.018086,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.041105,
+              "revenue_relative_error": 0.002386
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P05",
+              "group_share": 0.021917,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040991,
+              "revenue_relative_error": 0.002371
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040912,
+              "revenue_relative_error": 0.002399
+            },
+            {
+              "view": "mode_period",
+              "group": "M05|P01",
+              "group_share": 0.021181,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040881,
+              "revenue_relative_error": 0.002374
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P07",
+              "group_share": 0.018021,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040649,
+              "revenue_relative_error": 0.00236
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040611,
+              "revenue_relative_error": 0.00234
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040566,
+              "revenue_relative_error": 0.002356
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P01",
+              "group_share": 0.021341,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040538,
+              "revenue_relative_error": 0.002324
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040475,
+              "revenue_relative_error": 0.002356
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040461,
+              "revenue_relative_error": 0.002395
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P05",
+              "group_share": 0.021626,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.040355,
+              "revenue_relative_error": 0.002291
+            },
+            {
+              "view": "mode_period",
+              "group": "M04|P07",
+              "group_share": 0.018168,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039995,
+              "revenue_relative_error": 0.002347
+            },
+            {
+              "view": "mode_period",
+              "group": "M07|P07",
+              "group_share": 0.018367,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039891,
+              "revenue_relative_error": 0.002334
+            },
+            {
+              "view": "mode_period",
+              "group": "M01|P01",
+              "group_share": 0.021519,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.039844,
+              "revenue_relative_error": 0.002303
+            },
+            {
+              "view": "mode_period",
+              "group": "M02|P01",
+              "group_share": 0.021215,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": -0.03963,
+              "revenue_relative_error": 0.002306
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    },
+    "amount_increase_mode_handling": {
+      "direct": {
+        "case_id": "case_05_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.012043,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012043
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_handling",
+              "group": "M06|H02",
+              "group_share": 0.035355,
+              "extendedprice_relative_error": 0.34,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.34
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P04",
+              "group_share": 0.021383,
+              "extendedprice_relative_error": 0.086104,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.086095
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": 0.084211,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.084211
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P03",
+              "group_share": 0.021957,
+              "extendedprice_relative_error": 0.083977,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083989
+            },
+            {
+              "view": "mode_code",
+              "group": "M06",
+              "group_share": 0.143177,
+              "extendedprice_relative_error": 0.083909,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.08392
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P06",
+              "group_share": 0.021806,
+              "extendedprice_relative_error": 0.083875,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083907
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": 0.083403,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083457
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": 0.083113,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083129
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P02",
+              "group_share": 0.016779,
+              "extendedprice_relative_error": 0.082419,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.082383
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.048165,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048164
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P03",
+              "group_share": 0.089065,
+              "extendedprice_relative_error": 0.012445,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012448
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P05",
+              "group_share": 0.076524,
+              "extendedprice_relative_error": 0.012291,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012296
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.012234,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012237
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.012234,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012237
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P03",
+              "group_share": 0.031993,
+              "extendedprice_relative_error": 0.012212,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012198
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.012169,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01217
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.012167,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012167
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.012161,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012161
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P01",
+              "group_share": 0.074258,
+              "extendedprice_relative_error": 0.012136,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012147
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.012135,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012135
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.012135,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012135
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": 0.012105,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012108
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.012099,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012096
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.012059,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012057
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.01198,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01198
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.011925,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011925
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.011918,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011915
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.011918,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011915
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.011906,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011896
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.011833,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011839
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P07",
+              "group_share": 0.063308,
+              "extendedprice_relative_error": 0.01179,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01179
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.011721,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011718
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P01",
+              "group_share": 0.074489,
+              "extendedprice_relative_error": 0.011531,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011532
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P03",
+              "group_share": 0.031796,
+              "extendedprice_relative_error": 0.010827,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.010822
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_05_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.012043,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012043
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_period",
+              "group": "M06|P04",
+              "group_share": 0.021383,
+              "extendedprice_relative_error": 0.086104,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.086095
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P07",
+              "group_share": 0.018128,
+              "extendedprice_relative_error": 0.084211,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.084211
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P03",
+              "group_share": 0.021957,
+              "extendedprice_relative_error": 0.083977,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083989
+            },
+            {
+              "view": "mode_code",
+              "group": "M06",
+              "group_share": 0.143177,
+              "extendedprice_relative_error": 0.083909,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.08392
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P06",
+              "group_share": 0.021806,
+              "extendedprice_relative_error": 0.083875,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083907
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P01",
+              "group_share": 0.021067,
+              "extendedprice_relative_error": 0.083403,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083457
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P05",
+              "group_share": 0.022057,
+              "extendedprice_relative_error": 0.083113,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.083129
+            },
+            {
+              "view": "mode_period",
+              "group": "M06|P02",
+              "group_share": 0.016779,
+              "extendedprice_relative_error": 0.082419,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.082383
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P04",
+              "group_share": 0.037814,
+              "extendedprice_relative_error": 0.048772,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048768
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P05",
+              "group_share": 0.038055,
+              "extendedprice_relative_error": 0.048622,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048619
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P06",
+              "group_share": 0.037947,
+              "extendedprice_relative_error": 0.048458,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048449
+            },
+            {
+              "view": "handling_code",
+              "group": "H02",
+              "group_share": 0.250213,
+              "extendedprice_relative_error": 0.048165,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048164
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P03",
+              "group_share": 0.038284,
+              "extendedprice_relative_error": 0.048114,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.048102
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P01",
+              "group_share": 0.037116,
+              "extendedprice_relative_error": 0.047823,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.047843
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P07",
+              "group_share": 0.031941,
+              "extendedprice_relative_error": 0.047778,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.047794
+            },
+            {
+              "view": "handling_period",
+              "group": "H02|P02",
+              "group_share": 0.029056,
+              "extendedprice_relative_error": 0.047314,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.047298
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P03",
+              "group_share": 0.089065,
+              "extendedprice_relative_error": 0.012445,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012448
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P05",
+              "group_share": 0.076524,
+              "extendedprice_relative_error": 0.012291,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012296
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.012234,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012237
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.012234,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012237
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P03",
+              "group_share": 0.031993,
+              "extendedprice_relative_error": 0.012212,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012198
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.012169,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01217
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.012167,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012167
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.012161,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012161
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P01",
+              "group_share": 0.074258,
+              "extendedprice_relative_error": 0.012136,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012147
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.012135,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012135
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.012135,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012135
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": 0.012105,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012108
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.012099,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012096
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.012059,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.012057
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.01198,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.01198
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.011925,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011925
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.011918,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011915
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.011918,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011915
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.011906,
+              "discount_relative_error": 0.0,
+              "revenue_relative_error": 0.011896
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    },
+    "rate_increase_mode_handling": {
+      "direct": {
+        "case_id": "case_06_a",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010937,
+              "revenue_relative_error": -0.000641
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_handling",
+              "group": "M03|H01",
+              "group_share": 0.035516,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.307896,
+              "revenue_relative_error": -0.017994
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.078833,
+              "revenue_relative_error": -0.0046
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P04",
+              "group_share": 0.021543,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077322,
+              "revenue_relative_error": -0.004571
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077281,
+              "revenue_relative_error": -0.00456
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P02",
+              "group_share": 0.016421,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077043,
+              "revenue_relative_error": -0.004475
+            },
+            {
+              "view": "mode_code",
+              "group": "M03",
+              "group_share": 0.142967,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.076474,
+              "revenue_relative_error": -0.004498
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P03",
+              "group_share": 0.021736,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.076303,
+              "revenue_relative_error": -0.004396
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P06",
+              "group_share": 0.021784,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.074906,
+              "revenue_relative_error": -0.004466
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.073822,
+              "revenue_relative_error": -0.00442
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.04371,
+              "revenue_relative_error": -0.002566
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P05",
+              "group_share": 0.076524,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01166,
+              "revenue_relative_error": -0.000665
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011378,
+              "revenue_relative_error": -0.00066
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011325,
+              "revenue_relative_error": -0.000679
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011119,
+              "revenue_relative_error": -0.000661
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011097,
+              "revenue_relative_error": -0.000655
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011065,
+              "revenue_relative_error": -0.000651
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011065,
+              "revenue_relative_error": -0.000651
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011061,
+              "revenue_relative_error": -0.000655
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P03",
+              "group_share": 0.031796,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011042,
+              "revenue_relative_error": -0.000645
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011002,
+              "revenue_relative_error": -0.000647
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P01",
+              "group_share": 0.074489,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010998,
+              "revenue_relative_error": -0.000659
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P03",
+              "group_share": 0.031993,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010957,
+              "revenue_relative_error": -0.000631
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010951,
+              "revenue_relative_error": -0.000638
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010951,
+              "revenue_relative_error": -0.000638
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010883,
+              "revenue_relative_error": -0.000636
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010872,
+              "revenue_relative_error": -0.000635
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010865,
+              "revenue_relative_error": -0.00063
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01082,
+              "revenue_relative_error": -0.000634
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01082,
+              "revenue_relative_error": -0.000634
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P07",
+              "group_share": 0.063308,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010794,
+              "revenue_relative_error": -0.00063
+            },
+            {
+              "view": "period_code",
+              "group": "P03",
+              "group_share": 0.152854,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010762,
+              "revenue_relative_error": -0.000624
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P03",
+              "group_share": 0.089065,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010592,
+              "revenue_relative_error": -0.000614
+            },
+            {
+              "view": "period_code",
+              "group": "P01",
+              "group_share": 0.148747,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010534,
+              "revenue_relative_error": -0.000626
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P01",
+              "group_share": 0.074258,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010072,
+              "revenue_relative_error": -0.000594
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      },
+      "time_grouped": {
+        "case_id": "case_06_b",
+        "database": "anonymous relational reporting database",
+        "table": "records",
+        "editable_columns": {
+          "amount_value": "a nonnegative monetary amount",
+          "adjustment_rate": "a fractional numerical adjustment"
+        },
+        "predicate_dimensions": {
+          "mode_code": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "handling_code": [
+            "H01",
+            "H02",
+            "H03",
+            "H04"
+          ],
+          "flag_code": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "state_code": [
+            "S01",
+            "S02"
+          ],
+          "period_codes": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07"
+          ]
+        },
+        "aggregate_residuals": {
+          "global": [
+            {
+              "view": "global",
+              "group": "ALL",
+              "group_share": 1.0,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010937,
+              "revenue_relative_error": -0.000641
+            }
+          ],
+          "largest_group_residuals": [
+            {
+              "view": "mode_period",
+              "group": "M03|P05",
+              "group_share": 0.022074,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.078833,
+              "revenue_relative_error": -0.0046
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P04",
+              "group_share": 0.021543,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077322,
+              "revenue_relative_error": -0.004571
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P07",
+              "group_share": 0.018283,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077281,
+              "revenue_relative_error": -0.00456
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P02",
+              "group_share": 0.016421,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.077043,
+              "revenue_relative_error": -0.004475
+            },
+            {
+              "view": "mode_code",
+              "group": "M03",
+              "group_share": 0.142967,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.076474,
+              "revenue_relative_error": -0.004498
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P03",
+              "group_share": 0.021736,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.076303,
+              "revenue_relative_error": -0.004396
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P06",
+              "group_share": 0.021784,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.074906,
+              "revenue_relative_error": -0.004466
+            },
+            {
+              "view": "mode_period",
+              "group": "M03|P01",
+              "group_share": 0.021127,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.073822,
+              "revenue_relative_error": -0.00442
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P05",
+              "group_share": 0.038382,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.045308,
+              "revenue_relative_error": -0.002648
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P07",
+              "group_share": 0.031775,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.044519,
+              "revenue_relative_error": -0.002624
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P02",
+              "group_share": 0.028608,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.044424,
+              "revenue_relative_error": -0.002592
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P04",
+              "group_share": 0.037578,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.044362,
+              "revenue_relative_error": -0.002614
+            },
+            {
+              "view": "handling_code",
+              "group": "H01",
+              "group_share": 0.250035,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.04371,
+              "revenue_relative_error": -0.002566
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P06",
+              "group_share": 0.038069,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.04305,
+              "revenue_relative_error": -0.002522
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P03",
+              "group_share": 0.038442,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.042689,
+              "revenue_relative_error": -0.002488
+            },
+            {
+              "view": "handling_period",
+              "group": "H01|P01",
+              "group_share": 0.037183,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.041912,
+              "revenue_relative_error": -0.002493
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P05",
+              "group_share": 0.076524,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01166,
+              "revenue_relative_error": -0.000665
+            },
+            {
+              "view": "period_code",
+              "group": "P05",
+              "group_share": 0.153254,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011378,
+              "revenue_relative_error": -0.00066
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P07",
+              "group_share": 0.063917,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011325,
+              "revenue_relative_error": -0.000679
+            },
+            {
+              "view": "flag_code",
+              "group": "F03",
+              "group_share": 0.246933,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011119,
+              "revenue_relative_error": -0.000661
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P05",
+              "group_share": 0.07673,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011097,
+              "revenue_relative_error": -0.000655
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011065,
+              "revenue_relative_error": -0.000651
+            },
+            {
+              "view": "period_code",
+              "group": "P04",
+              "group_share": 0.150713,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011065,
+              "revenue_relative_error": -0.000651
+            },
+            {
+              "view": "period_code",
+              "group": "P07",
+              "group_share": 0.127225,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011061,
+              "revenue_relative_error": -0.000655
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P03",
+              "group_share": 0.031796,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011042,
+              "revenue_relative_error": -0.000645
+            },
+            {
+              "view": "state_code",
+              "group": "S02",
+              "group_share": 0.499284,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.011002,
+              "revenue_relative_error": -0.000647
+            },
+            {
+              "view": "flag_period",
+              "group": "F03|P01",
+              "group_share": 0.074489,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010998,
+              "revenue_relative_error": -0.000659
+            },
+            {
+              "view": "flag_period",
+              "group": "F02|P03",
+              "group_share": 0.031993,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010957,
+              "revenue_relative_error": -0.000631
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010951,
+              "revenue_relative_error": -0.000638
+            },
+            {
+              "view": "period_code",
+              "group": "P02",
+              "group_share": 0.115748,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010951,
+              "revenue_relative_error": -0.000638
+            },
+            {
+              "view": "flag_code",
+              "group": "F01",
+              "group_share": 0.506985,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010883,
+              "revenue_relative_error": -0.000636
+            },
+            {
+              "view": "state_code",
+              "group": "S01",
+              "group_share": 0.500716,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010872,
+              "revenue_relative_error": -0.000635
+            },
+            {
+              "view": "flag_code",
+              "group": "F02",
+              "group_share": 0.246082,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.010865,
+              "revenue_relative_error": -0.00063
+            },
+            {
+              "view": "flag_period",
+              "group": "F01|P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01082,
+              "revenue_relative_error": -0.000634
+            },
+            {
+              "view": "period_code",
+              "group": "P06",
+              "group_share": 0.151459,
+              "extendedprice_relative_error": 0.0,
+              "discount_relative_error": 0.01082,
+              "revenue_relative_error": -0.000634
+            }
+          ]
+        },
+        "evidence_definitions": {
+          "relative_error": "(current aggregate - healthy reference aggregate) / abs(healthy reference aggregate); positive means current exceeds reference",
+          "extendedprice_relative_error": "relative error of SUM(amount_value)",
+          "discount_relative_error": "relative error of SUM(adjustment_rate)",
+          "revenue_relative_error": "relative error of SUM(amount_value * (1 - adjustment_rate))",
+          "group_share": "fraction of all table rows in this aggregate group",
+          "panel": "global residual plus up to 35 groups with largest absolute residual; omitted groups may have smaller nonzero residuals",
+          "storage": "updates retain ten decimal places; additive changes are in raw field units"
+        }
+      }
+    }
+  }
+}

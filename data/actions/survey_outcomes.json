@@ -1,0 +1,697 @@
+{
+  "rows": [
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.504476326123376,
+        "repair_score": 0.36736666556382436
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.3939117820513802,
+        "repair_score": 0.19760406246568676
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": -0.9421414182665638,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.08066204122294476,
+        "repair_score": 0.05544504840745031
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-4.8",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.08576915281279629,
+        "repair_score": 0.10446795473511686
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.6481521029914983,
+        "repair_score": 0.45893654430570313
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.8954537554551028,
+        "repair_score": 0.23301457467123293
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.027998954528456195,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.32498532818965065,
+        "repair_score": 0.16882332989284238
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-4.6",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999831735350168,
+        "repair_score": 0.9971033028556332
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999999889027231,
+        "repair_score": 0.9787014325965024
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 1.0000000116223853,
+        "repair_score": 0.9786295285704595
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 1.0000000230441846,
+        "repair_score": 0.9785789651344254
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.8141584165159523,
+        "repair_score": 0.6200596733037089
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999999889027231,
+        "repair_score": 0.9787014325965024
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": -1.4421462653593873,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.611872271016399,
+        "repair_score": 0.5441147914114591
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.05749239028475184,
+        "repair_score": 0.05455703008237428
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.999999994032963,
+        "repair_score": 0.9787233875675616
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.871123338849583,
+        "repair_score": 0.6478727793244453
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999999964643166,
+        "repair_score": 0.9787234014885373
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.4888377794590623,
+        "repair_score": 0.2710278379302452
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.8443291258879526,
+        "repair_score": 0.35954700664585054
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.871123338849583,
+        "repair_score": 0.6478727793244453
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "openai/gpt-5.6-terra",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.48883492947769214,
+        "repair_score": 0.2710279814902966
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999999855323914,
+        "repair_score": 0.9787079860786714
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999999889027231,
+        "repair_score": 0.9787014325965024
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999846777645895,
+        "repair_score": 0.9959037519604168
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.9999338849519368,
+        "repair_score": 0.973776468739474
+      }
+    },
+    {
+      "model": "openai/gpt-6-astra",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.999994359930842,
+        "repair_score": 0.9767946281895167
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.20688912464892698,
+        "repair_score": 0.16319570459921373
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.2689851843176071,
+        "repair_score": 0.11868926193196676
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.060517340919029494,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.03915358365852625,
+        "repair_score": 0.029874786927848368
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.5-pro",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.09306828685031353,
+        "repair_score": 0.09003648293455951
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": -0.1756830069085208,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.05272642226218629,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.16247837996763298,
+        "repair_score": 0.04447546990667579
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.6601344608598606,
+        "repair_score": 0.08473552340619611
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.2955096739787793,
+        "repair_score": 0.2687742193898817
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.43473082683504927,
+        "repair_score": 0.2334073713682036
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.058821469159843855,
+        "repair_score": 0.046488239857127044
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.12613467814459653,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "control:none",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.18048394834561152,
+        "repair_score": 0.11318599930777837
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:demand_surplus",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.27870333557616944,
+        "repair_score": 0.14185935270290498
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "localization:sensor_bias",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": null,
+        "repair_score": 1.0
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:capacity_cut",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_deficit",
+      "score": {
+        "causal_action_gate": 1.0,
+        "raw_outcome_recovery": 0.09075557387900234,
+        "repair_score": 0.06300978213880389
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "series": "magnitude:demand_surplus",
+      "score": {
+        "causal_action_gate": 0.0,
+        "raw_outcome_recovery": 0.0,
+        "repair_score": 0.0
+      }
+    }
+  ]
+}

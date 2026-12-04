@@ -1,0 +1,12 @@
+{
+  "fault_class": "capacity_cut",
+  "target_zones": [],
+  "target_sensor_ids": [
+    18,
+    73,
+    48
+  ],
+  "target_od_pairs": [],
+  "road_class": null,
+  "magnitude": 0.7812297344596637
+}
